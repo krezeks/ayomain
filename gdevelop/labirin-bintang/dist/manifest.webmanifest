@@ -1,0 +1,12 @@
+{
+  "name": "Labirin Bintang Kiko",
+  "short_name": "Labirin Bintang Kiko",
+  "id": "com.ayomain.labirinbintang",
+  "description": "",
+  "orientation": "portrait",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "black",
+  "categories": ["games", "entertainment"],
+  "icons": []
+}

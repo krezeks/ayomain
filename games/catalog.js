@@ -30,6 +30,7 @@ window.GAME_CATALOG = [
   "jagoakor.js",
   "bangunruang.js",
   "petualanganaman.js",
+  "labirin-gdevelop.js",
   "bata.js",
   "ufo.js",
   "pong.js",
