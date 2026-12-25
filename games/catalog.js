@@ -34,5 +34,12 @@ window.GAME_CATALOG = [
   "bata.js",
   "ufo.js",
   "pong.js",
-  "terbang.js"
+  "terbang.js",
+  "antariksa.js",
+  "mesin.js",
+  "sukukata.js",
+  "lagu.js",
+  "cermin.js",
+  "kode.js",
+  "durian.js"
 ];

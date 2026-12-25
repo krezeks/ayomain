@@ -520,27 +520,194 @@
         .ttt-grid { grid-template-columns: repeat(3, 80px); }
         .ttt-cell { width: 80px; height: 80px; font-size: 2.1rem; }
       }
+
+      /* ===== Redesign 2026-11-07: showcase portal (gaya Ruang Main) =====
+         Direction: struktur portal showcase (hero besar + strip tile) meniru
+         alur ruang-main.pages.dev, identitas tetap ayomain: panel teal gelap
+         sebagai panggung, aksen coral/sun cuma di momen kunci (tombol Main,
+         tile terpilih), Kiko tetap jadi pemandu. Semua art game orisinil. */
+      .topbar {
+        position: sticky; top: 10px; z-index: 40;
+        display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+        background: #0b3d3a; color: #eafaf5; border-radius: 20px;
+        padding: 10px 14px; margin-top: 14px; box-shadow: var(--shadow);
+      }
+      .logo { font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 1.45rem; color: #fff; text-decoration: none; letter-spacing: .2px; }
+      .logo span { color: var(--sun); }
+      .tabs { display: flex; gap: 6px; margin: 0 auto; }
+      .tab {
+        border: none; background: transparent; color: #bfe3da; font-weight: 800; font-size: .95rem;
+        padding: 9px 16px; border-radius: 999px; min-height: 40px;
+      }
+      .tab.active { background: #eafaf5; color: #0b3d3a; }
+      .top-actions { display: flex; gap: 8px; align-items: center; }
+      .top-btn {
+        border: 2px solid #2b5f59; background: #114a45; color: #eafaf5; font-weight: 800;
+        border-radius: 999px; padding: 9px 16px; min-height: 44px; font-size: .92rem;
+      }
+      .top-btn:hover { background: #175851; }
+      .icon-btn.light { background: #114a45; border-color: #2b5f59; color: #eafaf5; box-shadow: none; }
+
+      .showcase {
+        margin-top: 16px; border-radius: 30px; overflow: hidden;
+        background: #0b3d3a; color: #eafaf5; box-shadow: var(--shadow);
+        display: grid; grid-template-columns: 1.05fr 1fr;
+      }
+      .show-art { position: relative; display: grid; place-items: center; min-height: 300px; overflow: hidden; transition: background .25s ease; }
+      .show-art .show-emoji { font-size: clamp(110px, 18vw, 170px); line-height: 1; filter: drop-shadow(0 10px 14px rgba(0,0,0,.25)); position: relative; z-index: 1; }
+      .show-art .ring { position: absolute; border-radius: 50%; border: 3px solid rgba(255,255,255,.35); pointer-events: none; }
+      .show-art .ring.r1 { width: 230px; height: 230px; }
+      .show-art .ring.r2 { width: 330px; height: 330px; border-color: rgba(255,255,255,.18); }
+      .show-stars {
+        position: absolute; top: 14px; right: 14px; z-index: 2; font-size: 1rem; letter-spacing: 2px;
+        color: #8fa6ad; background: rgba(11, 43, 40, .85); padding: 4px 11px 4px 13px; border-radius: 999px;
+      }
+      .show-stars .on { color: #ffd94d; }
+      .show-info { padding: 28px 28px 24px; display: flex; flex-direction: column; gap: 12px; }
+      .show-meta { display: flex; gap: 7px; flex-wrap: wrap; }
+      .pill { font-size: .74rem; font-weight: 900; letter-spacing: .5px; text-transform: uppercase; padding: 5px 11px; border-radius: 999px; background: #175851; color: #bfe3da; }
+      .pill.age { background: var(--sun); color: #4a3200; }
+      .show-info h1 { margin: 0; font-size: clamp(1.9rem, 4.5vw, 2.7rem); line-height: 1.05; color: #fff; }
+      .show-info p { margin: 0; color: #cfe8e1; font-weight: 600; line-height: 1.5; }
+      .show-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+      .btn-big { font-size: 1.12rem; padding: 15px 30px; }
+      .btn-fav { background: #eafaf5; color: #0b3d3a; }
+      .btn-fav[aria-pressed="true"] { background: #ffd9e2; color: #8f1d3f; }
+      .btn-outline { background: transparent; color: #eafaf5; border: 2px solid #2b5f59; box-shadow: none; }
+      .btn-outline:hover { background: #114a45; }
+      .mascot-mini { display: flex; align-items: center; gap: 12px; margin-top: auto; padding-top: 10px; }
+      .mascot-mini .mascot-btn svg { width: 74px; }
+      .mascot-mini .bubble { max-width: 250px; text-align: left; font-size: .88rem; }
+      .mascot-mini .bubble::after { left: -9px; bottom: auto; top: 50%; transform: translateY(-50%); border: 9px solid transparent; border-right-color: var(--card); border-left: 0; }
+      @media (max-width: 760px) {
+        .showcase { grid-template-columns: 1fr; }
+        .show-art { min-height: 190px; }
+        .show-info { padding: 20px; }
+        .tabs { order: 3; width: 100%; justify-content: center; }
+      }
+
+      .strip-head { display: flex; align-items: baseline; gap: 12px; margin: 26px 2px 10px; }
+      .strip-head h2 { margin: 0; font-size: 1.4rem; }
+      .strip-head span { color: var(--ink-soft); font-weight: 800; font-size: .9rem; }
+      .strip {
+        display: flex; gap: 12px; overflow-x: auto; padding: 6px 2px 14px;
+        scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch;
+      }
+      .tile {
+        scroll-snap-align: start; flex: 0 0 auto; width: 104px; border: none; background: none; padding: 0;
+        display: flex; flex-direction: column; gap: 7px; align-items: stretch; text-align: center;
+      }
+      .tile .tile-art {
+        height: 92px; border-radius: 22px; display: grid; place-items: center; font-size: 46px;
+        border: 3px solid transparent; box-shadow: var(--shadow-sm); transition: transform .12s ease, border-color .12s ease;
+      }
+      .tile:hover .tile-art { transform: translateY(-3px); }
+      .tile.selected .tile-art { border-color: var(--coral); }
+      .tile .tile-name { font-weight: 800; font-size: .8rem; color: var(--ink); line-height: 1.25; }
+      .strip-empty { font-weight: 800; color: var(--ink-soft); padding: 18px 4px; }
+
+      .search { display: flex; align-items: center; }
+      .search input {
+        font: inherit; font-weight: 700; color: var(--ink); background: var(--card);
+        border: 2px solid var(--line); border-radius: 999px; padding: 11px 18px; min-height: 44px; width: min(260px, 62vw);
+      }
+      .search input:focus-visible { outline: 3px solid var(--sky); outline-offset: 1px; }
+      .gart .fav-btn {
+        position: absolute; top: 10px; left: 10px; z-index: 2; width: 38px; height: 38px; border-radius: 50%;
+        border: none; background: rgba(255,255,255,.92); font-size: 1.05rem; line-height: 1; display: grid; place-items: center;
+        color: #8f1d3f; box-shadow: var(--shadow-sm);
+      }
+      .gart .fav-btn[aria-pressed="true"] { background: #ffd9e2; }
+      .gcard.selected-card { border-color: var(--coral); }
+
+      .modal-back {
+        position: fixed; inset: 0; z-index: 80; background: rgba(9, 30, 28, .62);
+        display: grid; place-items: center; padding: 18px;
+      }
+      .modal-back[hidden] { display: none; }
+      .modal {
+        background: var(--card); color: var(--ink); border-radius: 24px; max-width: 480px; width: 100%;
+        padding: 26px; box-shadow: var(--shadow); max-height: 88vh; overflow-y: auto; position: relative;
+      }
+      .modal h3 { margin: 0 0 10px; font-size: 1.45rem; }
+      .modal p { font-weight: 600; color: var(--ink-soft); line-height: 1.5; }
+      .modal-x {
+        position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border-radius: 50%;
+        border: 2px solid var(--line); background: var(--card); font-size: 1.2rem; line-height: 1;
+      }
+      .gate-row { display: flex; gap: 10px; margin-top: 12px; }
+      .gate-row input {
+        font: inherit; font-weight: 800; width: 110px; text-align: center; color: var(--ink);
+        border: 2px solid var(--line); border-radius: 14px; padding: 11px; background: var(--card);
+      }
+      .gate-err { color: var(--coral); font-weight: 800; min-height: 1.2em; }
+      .timer-opts { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 4px; }
+      .timer-opt.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+      .parent-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 0; border-top: 1.5px solid var(--line); margin-top: 12px; }
+      .parent-row label { font-weight: 800; }
+      .parent-tips { margin: 12px 0 0; padding-left: 18px; font-weight: 600; color: var(--ink-soft); line-height: 1.55; }
+
+      .timer-chip {
+        position: fixed; left: 50%; transform: translateX(-50%); bottom: 16px; z-index: 70;
+        background: #0b3d3a; color: #eafaf5; font-weight: 800; padding: 10px 18px; border-radius: 999px; box-shadow: var(--shadow);
+      }
+      .timer-chip[hidden] { display: none; }
+      .rest-overlay {
+        position: fixed; inset: 0; z-index: 90; background: rgba(9, 30, 28, .88);
+        display: grid; place-items: center; padding: 18px; text-align: center;
+      }
+      .rest-overlay[hidden] { display: none; }
+      .rest-card { color: #eafaf5; max-width: 420px; }
+      .rest-card .emoji { font-size: 4rem; }
+      .rest-card h3 { font-size: 1.8rem; margin: 10px 0 8px; color: #fff; }
+      .rest-card p { font-weight: 600; line-height: 1.55; color: #cfe8e1; }
+
+      .reduce-motion *, .reduce-motion *::before, .reduce-motion *::after { animation-duration: .001s !important; transition-duration: .001s !important; }
+      .reduce-motion { scroll-behavior: auto; }
     </style>
   </head>
   <body>
     <div class="wrap">
       <!-- Home view -->
       <div id="homeView">
-        <section class="hero">
-          <span class="deco d1"></span><span class="deco d2"></span><span class="deco d3"></span>
-          <div class="hero-inner">
-            <div class="hero-text">
-              <h1>Main Bareng di <span class="w-coral">Portal</span> <span class="w-teal">Game</span> Semua Umur!</h1>
-              <p>Satu tempat buat anak-anak, remaja, sampai orang tua. Pilih game favoritmu, kumpulkan bintang, dan tantang keluargamu, semua gratis dan langsung main di sini.</p>
-              <div class="hero-actions">
-                <button class="btn btn-coral" id="btnRandom">Kotak Keseruan: Acak Game!</button>
-                <button class="btn btn-ghost" id="btnScroll">Lihat Semua Game</button>
-              </div>
+        <header class="topbar">
+          <a class="logo" href="#" id="logoHome">ayomain<span>.</span></a>
+          <nav class="tabs" aria-label="Tampilan koleksi">
+            <button class="tab active" data-tab="game" aria-pressed="true">Game</button>
+            <button class="tab" data-tab="terakhir" aria-pressed="false">Terakhir</button>
+            <button class="tab" data-tab="favorit" aria-pressed="false">Favorit</button>
+          </nav>
+          <div class="top-actions">
+            <button class="top-btn" id="parentBtn">Orang tua</button>
+            <button class="icon-btn light" id="fsBtn" aria-label="Layar penuh">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>
+            </button>
+            <button class="icon-btn light" id="soundBtn" aria-label="Nyalakan atau matikan suara" aria-pressed="true"><svg id="soundOnIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>
+            <svg id="soundOffIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="display:none"><path d="M11 5 6 9H2v6h4l5 4z" fill="currentColor" stroke="none"/><line x1="16" y1="9" x2="22" y2="15"/><line x1="22" y1="9" x2="16" y2="15"/></svg></button>
+          </div>
+        </header>
+
+        <section class="showcase" aria-label="Game pilihan">
+          <div class="show-art" id="showArt">
+            <span class="ring r1"></span><span class="ring r2"></span>
+            <span class="show-emoji" id="showEmoji" aria-hidden="true">🦊</span>
+            <span class="show-stars" id="showStars" aria-hidden="true"></span>
+          </div>
+          <div class="show-info">
+            <div class="show-meta">
+              <span class="pill" id="showCat">Game</span>
+              <span class="pill age" id="showAge">Semua umur</span>
+              <span class="pill" id="showMins">±3 menit</span>
             </div>
-            <div class="mascot-zone">
-              <div class="bubble" id="mascotBubble">Halo! Aku Kiko. Sentuh aku, yuk!</div>
-              <button class="mascot-btn" id="mascotBtn" aria-label="Sentuh maskot Kiko">
-                <svg viewBox="0 0 200 190" role="img" aria-label="Kiko, maskot rubah oranye">
+            <h1 id="showName">Portal Game Semua Umur</h1>
+            <p id="showDesc">Pilih game dari strip di bawah, lalu tekan Main. Semua gratis, tanpa login, langsung main di browser.</p>
+            <div class="show-actions">
+              <button class="btn btn-coral btn-big" id="showPlay">▶ Main Sekarang</button>
+              <button class="btn btn-fav" id="showFav" aria-pressed="false">♡ Simpan</button>
+              <button class="btn btn-outline" id="btnRandom">🎲 Acak Game</button>
+            </div>
+            <div class="mascot-mini">
+              <button class="mascot-btn" id="mascotBtn" aria-label="Sentuh maskot Kiko"><svg viewBox="0 0 200 190" role="img" aria-label="Kiko, maskot rubah oranye">
                   <ellipse cx="100" cy="168" rx="52" ry="12" fill="rgba(0,0,0,.10)"/>
                   <path d="M52 62 L38 12 L84 34 Z" fill="#f2762e"/>
                   <path d="M148 62 L162 12 L116 34 Z" fill="#f2762e"/>
@@ -556,51 +723,42 @@
                   <path d="M100 118 Q100 128 88 128 M100 118 Q100 128 112 128" stroke="#263238" stroke-width="3.5" fill="none" stroke-linecap="round"/>
                   <circle cx="58" cy="110" r="8" fill="#ffb3a0" opacity=".8"/>
                   <circle cx="142" cy="110" r="8" fill="#ffb3a0" opacity=".8"/>
-                </svg>
-              </button>
-              <div class="mascot-hint">Psst… sentuh Kiko, dia punya banyak kejutan!</div>
+                </svg></button>
+              <div class="bubble" id="mascotBubble">Halo! Aku Kiko. Pilih game di bawah, yuk!</div>
             </div>
           </div>
         </section>
 
+        <div class="strip-head">
+          <h2>Pilih petualanganmu</h2>
+          <span id="stripCount"></span>
+        </div>
+        <div class="strip" id="gameStrip" aria-label="Strip semua game"></div>
+
         <div class="toolbar" id="gamesAnchor">
           <h2>Koleksi Game</h2>
           <div class="spacer"></div>
-          <button class="icon-btn" id="soundBtn" aria-label="Nyalakan atau matikan suara" aria-pressed="true">
-            <svg id="soundOnIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>
-            <svg id="soundOffIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="display:none"><path d="M11 5 6 9H2v6h4l5 4z" fill="currentColor" stroke="none"/><line x1="16" y1="9" x2="22" y2="15"/><line x1="22" y1="9" x2="16" y2="15"/></svg>
-          </button>
+          <label class="search"><span class="sr-only">Cari game</span><input id="searchInput" type="search" placeholder="Cari game…" autocomplete="off" /></label>
         </div>
 
-        <div class="chips" role="group" aria-label="Filter kategori game">
+        <div class="chips" role="group" aria-label="Filter game">
           <button class="chip active" data-filter="all" aria-pressed="true">Semua</button>
+          <button class="chip" data-filter="usia-kecil" aria-pressed="false">Umur 3–5</button>
+          <button class="chip" data-filter="usia-sedang" aria-pressed="false">Umur 6–8</button>
+          <button class="chip" data-filter="usia-besar" aria-pressed="false">Umur 9+</button>
           <button class="chip" data-filter="anak" aria-pressed="false">Buat Anak</button>
           <button class="chip" data-filter="keluarga" aria-pressed="false">Keluarga</button>
           <button class="chip" data-filter="dewasa" aria-pressed="false">Tantangan Dewasa</button>
           <button class="chip" data-filter="cepat" aria-pressed="false">Main Cepat</button>
+          <button class="chip" data-filter="belajar" aria-pressed="false">Belajar Seru</button>
+          <button class="chip" data-filter="aktivitas" aria-pressed="false">Aktivitas Anak</button>
         </div>
 
-        <section id="actSection" aria-labelledby="actTitle">
-          <div class="act-head" id="actHead">
-            <h3 id="actTitle">Aktivitas Anak</h3>
-            <p>Bermain, belajar, dan berkarya bareng Kiko: mengenal warna dan bentuk, berhitung, memasang bayangan, mengenal huruf, mewarnai, dan mengurutkan angka. Tanpa tekanan waktu dan tanpa kalah, yang penting berani mencoba.</p>
-          </div>
-          <div class="grid" id="actGrid"></div>
-        </section>
-
-        <section id="eduSection" aria-labelledby="eduTitle">
-          <div class="act-head" id="eduHead">
-            <h3 id="eduTitle">Belajar Seru</h3>
-            <p>Bermain sambil belajar bareng Kiko: memilah sampah, mencampur warna, berhitung dengan gundu, mengenal hewan dan huruf, keliling Nusantara dan ASEAN, memasangkan Asmaul Husna, mengetik arti kata di Word Rush, menyusun akor lagu, mengamati bangun ruang, dan belajar menjaga diri. Benar dipuji, keliru dikoreksi lembut, tanpa tekanan.</p>
-          </div>
-          <div class="grid" id="eduGrid"></div>
-        </section>
-
         <div class="grid" id="gameGrid"></div>
-        <div class="empty-note" id="emptyNote">Belum ada game di kategori ini. Coba kategori lain, ya!</div>
+        <div class="empty-note" id="emptyNote">Belum ada game yang cocok. Coba filter atau kata cari lain, ya!</div>
 
         <footer>
-          <span class="foot-mascot">🦊</span> Portal Game Semua Umur: main bareng Kiko, dari cucu sampai kakek-nenek. Bintang yang kamu kumpulkan berlaku selama halaman ini terbuka.
+          <span class="foot-mascot">🦊</span> Portal Game Semua Umur: main bareng Kiko, dari cucu sampai kakek-nenek. Gratis, tanpa login — bintang, favorit, dan game terakhirmu tersimpan di perangkat ini.
         </footer>
       </div>
 
@@ -614,6 +772,57 @@
           <h2 id="stageTitle">Game</h2>
         </div>
         <div class="stage" id="stage"></div>
+      </div>
+    </div>
+
+    
+    <div class="modal-back" id="parentModal" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="parentTitle">
+        <button class="modal-x" id="parentClose" aria-label="Tutup area orang tua">×</button>
+        <h3 id="parentTitle">Area Orang Tua</h3>
+        <div id="parentGate">
+          <p>Bagian ini buat orang tua. Berapa hasil <b id="gateQ">7 + 5</b>?</p>
+          <div class="gate-row">
+            <input id="gateInput" inputmode="numeric" autocomplete="off" aria-label="Jawaban soal orang tua" />
+            <button class="btn btn-coral" id="gateBtn">Masuk</button>
+          </div>
+          <p class="gate-err" id="gateErr" aria-live="polite"></p>
+        </div>
+        <div id="parentPanel" hidden>
+          <p><b>Waktu bermain.</b> Atur batas sesi di perangkat ini. Kalau waktunya habis, permainan berhenti dan layar istirahat muncul.</p>
+          <div class="timer-opts" role="group" aria-label="Batas waktu bermain">
+            <button class="chip timer-opt" data-minutes="0">Tanpa batas</button>
+            <button class="chip timer-opt" data-minutes="10">10 menit</button>
+            <button class="chip timer-opt" data-minutes="15">15 menit</button>
+            <button class="chip timer-opt" data-minutes="20">20 menit</button>
+            <button class="chip timer-opt" data-minutes="30">30 menit</button>
+          </div>
+          <p id="timerStatus" aria-live="polite"></p>
+          <div class="parent-row">
+            <label for="motionToggle">Kurangi gerakan</label>
+            <input type="checkbox" id="motionToggle" />
+          </div>
+          <div class="parent-row">
+            <label>Hapus riwayat di perangkat ini</label>
+            <button class="btn btn-ghost" id="clearDataBtn">Hapus</button>
+          </div>
+          <ul class="parent-tips">
+            <li>Temani rasa ingin tahunya: satu-dua game per sesi sudah cukup.</li>
+            <li>Puji prosesnya, bukan cuma hasil akhirnya.</li>
+            <li>Progres tersimpan di perangkat ini saja, tidak dikirim ke mana-mana.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="timer-chip" id="timerChip" hidden>⏱ Sisa waktu main: <b id="timerLeft">–</b></div>
+
+    <div class="rest-overlay" id="restOverlay" hidden>
+      <div class="rest-card">
+        <div class="emoji" aria-hidden="true">🌙</div>
+        <h3>Waktunya Istirahat</h3>
+        <p>Batas waktu bermain sudah selesai. Hebat, kamu sudah main dengan seru hari ini! Minta orang tua mengatur lagi kalau mau lanjut.</p>
+        <button class="btn btn-coral" id="restParentBtn">Orang tua: atur lagi</button>
       </div>
     </div>
 
@@ -660,69 +869,162 @@
       const BUILDERS = {};
       function registerGame(meta) { GAMES.push(meta); }
 
-      const starStore = {}; // id -> 0..3, session only
+      /* Persisted portal state (device-local only): stars, favorites,
+         last played, play timer, reduce-motion. Nothing leaves the device. */
+      const store = {
+        get(k, d) { try { const v = localStorage.getItem("ayomain." + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+        set(k, v) { try { localStorage.setItem("ayomain." + k, JSON.stringify(v)); } catch (e) { /* private mode */ } },
+        del(k) { try { localStorage.removeItem("ayomain." + k); } catch (e) { /* ignore */ } }
+      };
+      const starStore = store.get("stars", {}); // id -> 0..3
+      let favs = new Set(store.get("favs", []));
+      let lastPlayed = store.get("last", []);
 
       const grid = document.getElementById("gameGrid");
-      const actGrid = document.getElementById("actGrid");
-      const eduGrid = document.getElementById("eduGrid");
+      const strip = document.getElementById("gameStrip");
+      let selectedId = null;
+      let activeFilter = "all";
+      let activeTab = "game";
+      let searchQuery = "";
+
       function starHTML(n) {
         let s = "";
         for (let i = 1; i <= 3; i++) s += '<span class="' + (i <= n ? "on" : "") + '">★</span>';
         return s;
       }
+      function minAge(g) { const n = parseInt(g.age, 10); return isNaN(n) ? 0 : n; }
+      function ageBand(g) { const n = minAge(g); return n <= 5 ? "usia-kecil" : n <= 8 ? "usia-sedang" : "usia-besar"; }
+      function catLabel(g) {
+        if (g.edu) return "Belajar Seru";
+        if (g.act) return "Aktivitas Anak";
+        if (g.cats.includes("dewasa")) return "Tantangan";
+        if (g.cats.includes("cepat")) return "Main Cepat";
+        return "Game Seru";
+      }
+      function matches(g) {
+        if (activeTab === "favorit" && !favs.has(g.id)) return false;
+        if (activeTab === "terakhir" && !lastPlayed.includes(g.id)) return false;
+        if (activeFilter === "belajar" && !g.edu) return false;
+        if (activeFilter === "aktivitas" && !g.act) return false;
+        if (activeFilter.startsWith("usia-") && ageBand(g) !== activeFilter) return false;
+        if (["anak", "keluarga", "dewasa", "cepat"].includes(activeFilter) && !g.cats.includes(activeFilter)) return false;
+        if (searchQuery && !(g.name + " " + g.desc).toLowerCase().includes(searchQuery)) return false;
+        return true;
+      }
+      function visibleGames() {
+        const list = GAMES.filter(matches);
+        if (activeTab === "terakhir") list.sort((a, b) => lastPlayed.indexOf(a.id) - lastPlayed.indexOf(b.id));
+        return list;
+      }
+      function favBtnHTML(g) {
+        const on = favs.has(g.id);
+        return `<button class="fav-btn" data-fav="${g.id}" aria-pressed="${on}" aria-label="${on ? "Hapus" : "Simpan"} ${g.name} dari favorit">${on ? "♥" : "♡"}</button>`;
+      }
       function cardHTML(g) {
         return `
-          <article class="gcard" data-id="${g.id}" data-cats="${g.cats.join(" ")}">
-            <div class="gart" style="background:${g.art}">
+          <article class="gcard${g.id === selectedId ? " selected-card" : ""}" data-id="${g.id}">
+            <div class="gart" style="background:${g.art}" data-select="${g.id}" role="button" tabindex="0" aria-label="Pilih ${g.name}">
               <span class="big" aria-hidden="true">${g.icon}</span>
+              ${favBtnHTML(g)}
               <span class="stars" aria-hidden="true">${starHTML(starStore[g.id] || 0)}</span>
               <span class="sr-only">Bintang terbaikmu: ${starStore[g.id] || 0} dari 3</span>
             </div>
             <div class="gbody">
               <h3>${g.name}</h3>
               <p>${g.desc}</p>
-              <div class="gtags"><span class="tag age">${g.age}</span><span class="tag">${g.mins}</span></div>
+              <div class="gtags"><span class="tag age">${g.age}</span><span class="tag">${g.mins}</span><span class="tag">${catLabel(g)}</span></div>
               <button class="play-btn" data-play="${g.id}">Main Sekarang</button>
             </div>
           </article>`;
       }
+      function tileHTML(g) {
+        return `
+          <button class="tile${g.id === selectedId ? " selected" : ""}" data-tile="${g.id}" aria-pressed="${g.id === selectedId}" aria-label="Pilih ${g.name}">
+            <span class="tile-art" style="background:${g.art}"><span aria-hidden="true">${g.icon}</span></span>
+            <span class="tile-name">${g.name}</span>
+          </button>`;
+      }
+      function selectGame(id, scrollTile) {
+        const g = GAMES.find(x => x.id === id);
+        if (!g) return;
+        selectedId = id;
+        document.getElementById("showArt").style.background = g.art;
+        document.getElementById("showEmoji").textContent = g.icon;
+        document.getElementById("showStars").innerHTML = starHTML(starStore[g.id] || 0);
+        document.getElementById("showCat").textContent = catLabel(g) + " · " + g.mins;
+        document.getElementById("showAge").textContent = g.age;
+        document.getElementById("showMins").textContent = favs.has(g.id) ? "♥ Favoritmu" : "Portal Game Semua Umur";
+        document.getElementById("showName").textContent = g.name;
+        document.getElementById("showDesc").textContent = g.desc;
+        const favBtn = document.getElementById("showFav");
+        favBtn.setAttribute("aria-pressed", favs.has(g.id) ? "true" : "false");
+        favBtn.textContent = favs.has(g.id) ? "♥ Favoritmu" : "♡ Simpan";
+        document.querySelectorAll("[data-tile]").forEach(t => {
+          const on = t.dataset.tile === id;
+          t.classList.toggle("selected", on);
+          t.setAttribute("aria-pressed", on ? "true" : "false");
+          if (on && scrollTile) t.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        });
+        document.querySelectorAll(".gcard").forEach(c => c.classList.toggle("selected-card", c.dataset.id === id));
+      }
+      function toggleFav(id) {
+        if (favs.has(id)) favs.delete(id); else favs.add(id);
+        store.set("favs", Array.from(favs));
+        renderCards();
+      }
       function renderCards() {
-        actGrid.innerHTML = GAMES.filter(g => g.act).map(cardHTML).join("");
-        eduGrid.innerHTML = GAMES.filter(g => g.edu).map(cardHTML).join("");
-        grid.innerHTML = GAMES.filter(g => !g.act && !g.edu).map(cardHTML).join("");
+        const list = visibleGames();
+        if (!selectedId || !GAMES.some(g => g.id === selectedId)) {
+          selectedId = (lastPlayed.find(id => GAMES.some(g => g.id === id))) || (GAMES[0] && GAMES[0].id) || null;
+        }
+        strip.innerHTML = list.length ? list.map(tileHTML).join("") :
+          `<div class="strip-empty">${activeTab === "terakhir" ? "Belum ada game yang dimainkan di perangkat ini." : activeTab === "favorit" ? "Belum ada favorit. Tekan ♡ di game yang kamu suka!" : "Tidak ada game yang cocok dengan filter ini."}</div>`;
+        grid.innerHTML = list.map(cardHTML).join("");
+        document.getElementById("stripCount").textContent = list.length + " dari " + GAMES.length + " game";
+        const empty = document.getElementById("emptyNote");
+        empty.classList.toggle("show", list.length === 0);
+        if (list.length === 0) empty.textContent = activeTab === "terakhir" ? "Belum ada riwayat main di perangkat ini. Main satu game dulu, yuk!" :
+          activeTab === "favorit" ? "Belum ada game favorit. Tekan tombol ♡ buat menyimpan game kesukaanmu di sini." :
+          "Belum ada game yang cocok. Coba filter atau kata cari lain, ya!";
         document.querySelectorAll("[data-play]").forEach(b =>
           b.addEventListener("click", () => { sfx.click(); openGame(b.dataset.play); }));
+        document.querySelectorAll("[data-fav]").forEach(b =>
+          b.addEventListener("click", ev => { ev.stopPropagation(); sfx.pop(); toggleFav(b.dataset.fav); }));
+        document.querySelectorAll("[data-tile]").forEach(b =>
+          b.addEventListener("click", () => { sfx.click(); selectGame(b.dataset.tile, false); }));
+        document.querySelectorAll("[data-select]").forEach(el => {
+          el.addEventListener("click", () => { selectGame(el.dataset.select, true); window.scrollTo({ top: 0, behavior: "smooth" }); });
+          el.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); selectGame(el.dataset.select, true); window.scrollTo({ top: 0, behavior: "smooth" }); } });
+        });
+        if (selectedId) selectGame(selectedId, false);
       }
 
-      /* Filter */
-      let activeFilter = "all";
-      document.querySelectorAll(".chip").forEach(chip => {
+      /* Filter chips, tabs, search */
+      document.querySelectorAll(".chip[data-filter]").forEach(chip => {
         chip.addEventListener("click", () => {
-          document.querySelectorAll(".chip").forEach(c => { c.classList.remove("active"); c.setAttribute("aria-pressed", "false"); });
+          document.querySelectorAll(".chip[data-filter]").forEach(c => { c.classList.remove("active"); c.setAttribute("aria-pressed", "false"); });
           chip.classList.add("active");
           chip.setAttribute("aria-pressed", "true");
           activeFilter = chip.dataset.filter;
           sfx.click();
-          applyFilter();
+          renderCards();
         });
       });
-      function applyFilter() {
-        let visible = 0, actVisible = 0, eduVisible = 0;
-        document.querySelectorAll(".gcard").forEach(card => {
-          const show = activeFilter === "all" || card.dataset.cats.split(" ").includes(activeFilter);
-          card.classList.toggle("hidden", !show);
-          if (show) {
-            visible++;
-            if (card.closest("#actGrid")) actVisible++;
-            if (card.closest("#eduGrid")) eduVisible++;
-          }
+      document.querySelectorAll(".tab").forEach(tab => {
+        tab.addEventListener("click", () => {
+          document.querySelectorAll(".tab").forEach(t => { t.classList.remove("active"); t.setAttribute("aria-pressed", "false"); });
+          tab.classList.add("active");
+          tab.setAttribute("aria-pressed", "true");
+          activeTab = tab.dataset.tab;
+          sfx.click();
+          renderCards();
         });
-        document.getElementById("actSection").style.display = actVisible ? "" : "none";
-        document.getElementById("eduSection").style.display = eduVisible ? "" : "none";
-        document.getElementById("actHead").style.display = activeFilter === "all" ? "" : "none";
-        document.getElementById("eduHead").style.display = activeFilter === "all" ? "" : "none";
-        document.getElementById("emptyNote").classList.toggle("show", visible === 0);
-      }
+      });
+      document.getElementById("searchInput").addEventListener("input", ev => {
+        searchQuery = ev.target.value.trim().toLowerCase();
+        renderCards();
+      });
+      function applyFilter() { renderCards(); }
 
       /* Mascot */
       const bubble = document.getElementById("mascotBubble");
@@ -756,6 +1058,9 @@
       function openGame(id) {
         const g = GAMES.find(x => x.id === id);
         if (!g) return;
+        lastPlayed = [id].concat(lastPlayed.filter(x => x !== id)).slice(0, 12);
+        store.set("last", lastPlayed);
+        selectedId = id;
         if (cleanup) { cleanup(); cleanup = null; }
         homeView.style.display = "none";
         gameView.classList.add("open");
@@ -771,15 +1076,31 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
       document.getElementById("backBtn").addEventListener("click", () => { sfx.click(); closeGame(); });
-      document.getElementById("btnScroll").addEventListener("click", () => {
-        sfx.click();
-        document.getElementById("gamesAnchor").scrollIntoView({ behavior: "smooth" });
-      });
       document.getElementById("btnRandom").addEventListener("click", () => {
         sfx.win();
         mascotSay("Kotak Keseruan memilihkan game buatmu…");
         const pick = GAMES[Math.floor(Math.random() * GAMES.length)];
+        selectGame(pick.id, true);
         setTimeout(() => openGame(pick.id), 450);
+      });
+      document.getElementById("showPlay").addEventListener("click", () => { if (selectedId) { sfx.click(); openGame(selectedId); } });
+      document.getElementById("showFav").addEventListener("click", () => { if (selectedId) { sfx.pop(); toggleFav(selectedId); } });
+      document.getElementById("logoHome").addEventListener("click", ev => {
+        ev.preventDefault();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      document.getElementById("fsBtn").addEventListener("click", () => {
+        sfx.click();
+        if (document.fullscreenElement) document.exitFullscreen();
+        else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+      });
+      strip.addEventListener("keydown", ev => {
+        if (ev.key !== "ArrowRight" && ev.key !== "ArrowLeft") return;
+        const list = visibleGames();
+        if (!list.length) return;
+        let i = list.findIndex(g => g.id === selectedId);
+        i = ev.key === "ArrowRight" ? Math.min(i + 1, list.length - 1) : Math.max(i - 1, 0);
+        selectGame(list[i].id, true);
       });
 
       /* Shared helpers */
@@ -798,7 +1119,7 @@
         }
       }
       function awardStars(id, stars) {
-        if ((starStore[id] || 0) < stars) starStore[id] = stars;
+        if ((starStore[id] || 0) < stars) { starStore[id] = stars; store.set("stars", starStore); }
       }
       function winScreen(emoji, title, text, stars, againFn) {
         stage.innerHTML = `
@@ -902,6 +1223,103 @@
         }
         next();
       }
+
+      /* ===== Area Orang Tua: gerbang soal, timer sesi, kurangi gerakan ===== */
+      const parentModal = document.getElementById("parentModal");
+      const parentGate = document.getElementById("parentGate");
+      const parentPanel = document.getElementById("parentPanel");
+      let gateA = 7, gateB = 5;
+      function newGate() {
+        gateA = 6 + Math.floor(Math.random() * 10);
+        gateB = 4 + Math.floor(Math.random() * 9);
+        document.getElementById("gateQ").textContent = gateA + " + " + gateB;
+        document.getElementById("gateInput").value = "";
+        document.getElementById("gateErr").textContent = "";
+      }
+      function openParent() {
+        newGate();
+        parentGate.hidden = false;
+        parentPanel.hidden = true;
+        parentModal.hidden = false;
+        document.getElementById("restOverlay").hidden = true;
+        refreshTimerUI();
+      }
+      document.getElementById("parentBtn").addEventListener("click", openParent);
+      document.getElementById("restParentBtn").addEventListener("click", openParent);
+      document.getElementById("parentClose").addEventListener("click", () => { parentModal.hidden = true; });
+      parentModal.addEventListener("click", ev => { if (ev.target === parentModal) parentModal.hidden = true; });
+      document.getElementById("gateBtn").addEventListener("click", () => {
+        const v = parseInt(document.getElementById("gateInput").value, 10);
+        if (v === gateA + gateB) {
+          parentGate.hidden = true;
+          parentPanel.hidden = false;
+          refreshTimerUI();
+        } else {
+          document.getElementById("gateErr").textContent = "Belum tepat. Bagian ini khusus orang tua, ya.";
+          newGate();
+        }
+      });
+
+      /* Play-session timer, stored as an end timestamp so a reload keeps it. */
+      const timerChip = document.getElementById("timerChip");
+      const timerLeft = document.getElementById("timerLeft");
+      function timerEnd() { return store.get("timerEnd", 0); }
+      function fmtLeft(ms) {
+        const s = Math.max(0, Math.ceil(ms / 1000));
+        return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+      }
+      function refreshTimerUI() {
+        const end = timerEnd();
+        const status = document.getElementById("timerStatus");
+        document.querySelectorAll(".timer-opt").forEach(b => {
+          const mins = parseInt(b.dataset.minutes, 10);
+          const active = end > Date.now() && Math.abs(end - Date.now() - mins * 60000) < 61000 || (mins === 0 && end <= Date.now());
+          b.classList.toggle("active", !!active);
+        });
+        if (status) status.textContent = end > Date.now() ? "Batas aktif: sisa " + fmtLeft(end - Date.now()) + " lagi." : "Tidak ada batas waktu yang aktif.";
+      }
+      document.querySelectorAll(".timer-opt").forEach(b => {
+        b.addEventListener("click", () => {
+          const mins = parseInt(b.dataset.minutes, 10);
+          if (mins === 0) store.del("timerEnd"); else store.set("timerEnd", Date.now() + mins * 60000);
+          sfx.click();
+          refreshTimerUI();
+        });
+      });
+      setInterval(() => {
+        const end = timerEnd();
+        if (!end) { timerChip.hidden = true; return; }
+        const left = end - Date.now();
+        if (left <= 0) {
+          store.del("timerEnd");
+          timerChip.hidden = true;
+          if (document.getElementById("gameView").classList.contains("open")) closeGame();
+          parentModal.hidden = true;
+          document.getElementById("restOverlay").hidden = false;
+          sfx.bad();
+          return;
+        }
+        timerChip.hidden = false;
+        timerLeft.textContent = fmtLeft(left);
+      }, 1000);
+
+      /* Reduce motion + clear history */
+      const motionToggle = document.getElementById("motionToggle");
+      function applyMotion() {
+        const on = !!store.get("reduceMotion", false);
+        document.documentElement.classList.toggle("reduce-motion", on);
+        motionToggle.checked = on;
+      }
+      motionToggle.addEventListener("change", () => { store.set("reduceMotion", motionToggle.checked); applyMotion(); });
+      applyMotion();
+      document.getElementById("clearDataBtn").addEventListener("click", () => {
+        favs = new Set(); lastPlayed = [];
+        Object.keys(starStore).forEach(k => delete starStore[k]);
+        store.del("favs"); store.del("last"); store.del("stars"); store.del("timerEnd");
+        sfx.pop();
+        renderCards(); refreshTimerUI();
+        document.getElementById("timerStatus").textContent = "Riwayat, favorit, dan bintang sudah dihapus dari perangkat ini.";
+      });
 
       /* Module loader: muat tiap modul game berurutan sesuai katalog,
          lalu gambar kartunya sekali setelah semua game terdaftar. */
