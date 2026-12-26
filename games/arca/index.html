@@ -58,7 +58,7 @@ for(let d of [-1,1]){group(d*3.45,-10,0,1)
  cube(0,1,1.4,.35,4,.29,mint);shape(0,7.7,0,.57,1.4,0,gold,4)}
 group(0,0,0,1);ring(0,.08,0,10,.12,light);ring(0,.08,0,9.7,.05,light)
 const env=make(),dyn=make()
-let traps=[],storm=3,mode='title',time=0,t=0,stage,heroes,active,foes,particles,player,cd,immune,dash,dx,dz,boost,heal,kills,record=0,sound=true,ctx,keys={},stick=null,hold=null,targets=[],message='',msg=0
+let atk=0,atkMax=.43,swingDir=1,spec=0,traps=[],storm=3,mode='title',time=0,t=0,stage,heroes,active,foes,particles,player,cd,immune,dash,dx,dz,boost,heal,kills,record=0,sound=true,ctx,keys={},stick=null,hold=null,targets=[],message='',msg=0
 try{record=+localStorage.arcaTime||0}catch{}
 const names=['Surya','Kirana','Bayu'],colors=[0xe94d36,0x18beaa,0x895ae9],css=['#ff9470','#68ffda','#cca5ff'],skills=['Bara','Pulih','Badai'],areas=['Gerbang Lumut','Pelataran Sunyi','Takhta Raksasa']
 function beep(f,e,d=.15){if(!ctx||!sound)return;let a=ctx.createOscillator(),v=ctx.createGain(),s=ctx.currentTime;a.type='triangle';a.frequency.value=f;a.frequency.exponentialRampToValueAtTime(e,s+d);v.gain.value=.18;v.gain.exponentialRampToValueAtTime(.001,s+d);a.connect(v);v.connect(ctx.destination);a.start();a.stop(s+d)}
@@ -81,20 +81,20 @@ function attack(special){
  if(mode!=='play'||(special?h.cool>0:cd>0))return
  let list=foes.filter(e=>e.hp>0).sort((a,b)=>dist(a,p)-dist(b,p)),e=list[0];if(!e)return
  p.a=atan2(e.x-p.x,e.z-p.z)
- if(special){h.cool=[6,10,7][active];beep(220,1200,.38)
+ if(special){spec=.5;h.cool=[6,10,7][active];beep(220,1200,.38)
  let r=[4.6,3.5,7][active]
  if(active===1)for(let v of heroes)if(v.hp)v.hp=min(v.max,v.hp+30)
  for(let v of list)if(dist(p,v)<r)hit(v,[60,20,42][active]*boost)
  particles.push({x:p.x,z:p.z,r,c:colors[active],life:.45});immune=max(immune,.46);return}
- let reach=[3,7,4.6][active];cd=[.43,.53,.32][active];beep(350,80,.1)
- particles.push({x:p.x,z:p.z,r:min(reach,2.6),c:light,life:.24})
+ let reach=[3,7,4.6][active];cd=atk=atkMax=[.43,.53,.32][active];swingDir*=-1;beep(350,80,.1)
+ particles.push({x:p.x,z:p.z,r:min(reach,2.6),c:light,life:.24});for(let i=-2;i<=2;i++)particles.push({x:p.x+sin(p.a)*1.1,z:p.z+cos(p.a)*1.1,y:1,a:PI/2-p.a+i*.32,v:4.5,life:.3,c:light})
  for(let v of list)if(dist(p,v)<reach){hit(v,[18,14,11][active]*boost);if(active){particles.push({x:p.x,z:p.z,to:v,c:colors[active],life:.21});break}}
 }
 function dir(){let u=(stick?.u||0)+(+!!keys.d-!!keys.a),v=(stick?.v||0)+(+!!keys.s-!!keys.w),l=max(1,hypot(u,v));return [u/l,v/l]}
 function dodge(){if(dash>0)return;[dx,dz]=dir();if(!dx&&!dz){dx=sin(player.a);dz=cos(player.a)}dash=2.2;immune=.42;beep(520,140)}
 function update(dt){
  t+=dt;if(mode!=='play')return
- time+=dt;msg-=dt;cd-=dt;immune-=dt;dash-=dt;for(let h of heroes)h.cool=max(0,h.cool-dt)
+ time+=dt;msg-=dt;cd-=dt;atk=max(0,atk-dt);spec=max(0,spec-dt);immune-=dt;dash-=dt;for(let h of heroes)h.cool=max(0,h.cool-dt)
  let p=player,[u,v]=dir()
  if(dash>2){u=dx*3.2;v=dz*3.2;burst(p,mint,1)}
  if(u||v)p.a=atan2(u,v)
@@ -128,17 +128,19 @@ function update(dt){
  if(!foes.length){stop();mode=stage===2?'won':'level';beep(390,1170,.55)
  if(mode==='won'&&(!record||time<record)){record=time;try{localStorage.arcaTime=time}catch{}}}
 }
-function actor(x,z,a,i,s,moving=false){
+function actor(x,z,a,i,s,moving=false,anim=false){
  let f=colors[i],hair=[0x33243d,0x244160,0xe1e1fb][i],skin=0xffc28a
  group(x,z,a,s);shape(0,.085,0,.68,.009,.68,0x365947,12,.7)
+ let ph=anim&&atk>0?1-atk/atkMax:0,sw=anim&&atk>0?sin(ph*PI):0,sp=anim&&spec>0?1-spec/.5:0
  let bob=moving?abs(sin(t*10))*.09:sin(t*3+i)*.025
+ if(anim){bob+=sin(sp*PI)*(i===1?.3:.12)-sw*.05}
  for(let d of [-1,1]){
  let step=moving?sin(t*10)*.22*d:0
  cube(.19*d,.1,step,.29,.52,.36,dark);cube(.19*d,.33,step,.31,.08,.37,gold)}
- group(x,z,a,s,bob*s)
+ group(x,z,a+sw*.95*swingDir+(i===1?sin(sp*PI)*.3:sp*T),s*(1+sw*.08),bob*s)
  shape(0,.5,0,.47,.72,.36,f,8,.85);shape(0,.7,0,.46,.14,.46,dark);cube(0,.72,.444,.17,.12,.05,gold)
  cube(0,.69,-.39,.69,.57,.09,f);cube(0,.81,-.45,.12,.42,.05,gold)
- for(let d of [-1,1]){cube(d*.46,.83,0,.26,.38,.35,f);cube(d*.46,1.08,0,.32,.14,.39,gold);cube(d*.47,.7,.08,.22,.21,.25,skin)}
+ for(let d of [-1,1]){let az=d<0&&moving?sin(t*10)*.22:d>0?sw*.38:0,ax=d*.46+(d>0?sw*.16:0);cube(ax,.83,az,.26,.38,.35,f);cube(ax,1.08,az,.32,.14,.39,gold);cube(ax+.01*d,.7,.08+az,.22,.21,.25,skin)}
  shape(0,1.22,0,.35,.19,.59,skin,10,.89);shape(0,1.41,0,.59,.55,.59,skin,10,.89)
  shape(0,1.85,0,.65,.32,.54,hair,10);shape(0,2.17,0,.54,.16,.21,hair,10)
  cube(0,1.35,-.32,.96,.65,.53,hair)
@@ -153,10 +155,10 @@ function actor(x,z,a,i,s,moving=false){
  if(i===0){shape(0,2.22,-.23,.19,.47,.29,hair);shape(0,2.29,-.23,.26,.1,.26,gold)}
  if(i===1){shape(0,2.14,0,.89,.18,.48,f);shape(0,2.32,0,.48,.62,0,dark,8,1,.19)}
  if(i===2)for(let d of [-1,1])shape(.41*d,2.12,0,.19,.48,0,hair,5,1,d*.17)
- let swing=mode==='play'&&cd>.18?.63:0
- cube(.59,.58,.26,.11,1.04,.1,gold,swing)
- if(i===1){shape(.59+swing,1.57,.26,.05,.35,.27,mint,5);shape(.59+swing,1.92,.26,.27,.32,0,mint,5)}
- else{cube(.64,.94,.26,.52,.105,.17,gold);cube(.63,.99,.26,.21,.91,.12,0xd4efff,.28+swing);shape(.91+swing,1.9,.26,.15,.32,0,0xffffff,4,1,.1)}
+ let swing=sw*1.3*swingDir+sin(sp*PI)*.5,wz=.26+sw*(i===1?-.2:.34),wy=i===1?sw*.22:0
+ cube(.59,.58+wy,wz,.11,1.04,.1,gold,swing)
+ if(i===1){shape(.59+swing,1.57+wy,wz,.05,.35,.27,mint,5);shape(.59+swing,1.92+wy,wz,.27,.32,0,mint,5)}
+ else{cube(.64,.94,wz,.52,.105,.17,gold);cube(.63,.99,wz,.21,.91,.12,0xd4efff,.28+swing);shape(.91+swing,1.9,wz,.15,.32,0,0xffffff,4,1,.1)}
 }
 let cx,cz,cy,cs,sn,F
 function project(x,y,z){let d=(cz-z)*cs+(cy-y)*sn;return [W/2+(x-cx)*F/d,H/2-((y-cy)*cs+(cz-z)*sn)*F/d]}
@@ -166,7 +168,7 @@ function scene(){
  gl.uniform3f(eye,cx,cy,cz);gl.uniform4f(lens,cs,sn,F*2/W,F*2/H);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform3fv(gl.getUniformLocation(program,"tint"),intro||!stage?[1,1,1]:stage===1?[.69,.87,1.17]:[1.14,.68,.67]);render(env);gl.uniform3f(gl.getUniformLocation(program,"tint"),1,1,1)
  if(intro){actor(-1.55,0,.22,1,1.12);actor(2.16,-.26,-.38,2,1.2);actor(-.2,.72,-.17,0,1.28)}
  else{
- actor(p.x,p.z,p.a,active,1,dir().some(Boolean))
+ let lg=(atk>0?sin((1-atk/atkMax)*PI):0)*(active===1?-.18:.5);actor(p.x+sin(p.a)*lg,p.z+cos(p.a)*lg,p.a,active,1,dir().some(Boolean),true)
  group(0,0,0,1);ring(p.x,.108,p.z,.82,.075,immune>0?light:mint)
  for(let b of traps){ring(b.x,.16,b.z,b.r,.15,0xff262a);ring(b.x,.17,b.z,.15+(1-b.left/1.25)*(b.r-.15),.13,0xff8240)}
  for(let e of foes){
