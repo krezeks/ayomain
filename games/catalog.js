@@ -41,5 +41,6 @@ window.GAME_CATALOG = [
   "lagu.js",
   "cermin.js",
   "kode.js",
-  "durian.js"
+  "durian.js",
+  "warungkopi.js"
 ];
