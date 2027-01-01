@@ -6,9 +6,6 @@
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
     <title>Portal Game Semua Umur</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
     <style>
       :root {
         --bg: #e8f4fb;
@@ -45,12 +42,12 @@
       html { scroll-behavior: smooth; }
       body {
         margin: 0;
-        font-family: "Nunito", system-ui, sans-serif;
+        font-family: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
         background: var(--bg);
         color: var(--ink);
         -webkit-tap-highlight-color: transparent;
       }
-      h1, h2, h3, .display { font-family: "Fredoka", "Nunito", sans-serif; }
+      h1, h2, h3, .display { font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif; }
       button { font-family: inherit; cursor: pointer; }
       :focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; border-radius: 8px; }
 
@@ -89,7 +86,7 @@
       .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
       .btn {
         border: none; border-radius: 999px; padding: 13px 24px;
-        font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 1.02rem;
+        font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif; font-weight: 600; font-size: 1.02rem;
         box-shadow: var(--shadow-sm); transition: transform .12s ease, box-shadow .12s ease;
       }
       .btn:active { transform: translateY(2px) scale(.98); }
@@ -178,7 +175,7 @@
       .tag.age { background: var(--bg-soft); color: var(--ink); }
       .play-btn {
         margin-top: 6px; border: none; border-radius: 14px; padding: 12px;
-        font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 1rem;
+        font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif; font-weight: 600; font-size: 1rem;
         background: var(--teal); color: #fff; transition: background .12s ease, transform .12s ease;
       }
       .play-btn:hover { background: var(--teal-dark); }
@@ -227,7 +224,7 @@
         transition: transform .18s ease, background .18s ease; box-shadow: var(--shadow-sm);
       }
       .mem-card .face { display: none; }
-      .mem-card .back-face { font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 1.3em; opacity: .85; }
+      .mem-card .back-face { font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif; font-weight: 700; font-size: 1.3em; opacity: .85; }
       .mem-card.flipped { background: var(--bg-soft); transform: rotateY(180deg) scale(1.03); }
       .mem-card.flipped .face { display: block; transform: rotateY(180deg); }
       .mem-card.flipped .back-face { display: none; }
@@ -239,7 +236,7 @@
       .guess-box input {
         width: 130px; padding: 13px; font-size: 1.4rem; font-weight: 900; text-align: center;
         border: 3px solid var(--line); border-radius: 16px; background: var(--bg); color: var(--ink);
-        font-family: "Fredoka", sans-serif;
+        font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
       }
       .guess-feedback { min-height: 30px; font-weight: 900; font-size: 1.08rem; margin: 14px 0 4px; }
       .guess-history { display: flex; gap: 7px; flex-wrap: wrap; justify-content: center; margin-top: 12px; }
@@ -249,7 +246,7 @@
       }
 
       /* Kuis */
-      .quiz-q { font-family: "Fredoka", sans-serif; font-size: 1.35rem; font-weight: 600; margin: 4px 0 16px; line-height: 1.35; }
+      .quiz-q { font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif; font-size: 1.35rem; font-weight: 600; margin: 4px 0 16px; line-height: 1.35; }
       .quiz-opts { display: grid; gap: 10px; grid-template-columns: 1fr 1fr; }
       @media (max-width: 520px) { .quiz-opts { grid-template-columns: 1fr; } }
       .quiz-opt {
@@ -285,7 +282,7 @@
       .ttt-grid { display: grid; grid-template-columns: repeat(3, 92px); gap: 10px; justify-content: center; }
       .ttt-cell {
         width: 92px; height: 92px; border: 3px solid var(--line); border-radius: 18px;
-        background: var(--bg); font-family: "Fredoka", sans-serif; font-size: 2.5rem; font-weight: 700;
+        background: var(--bg); font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif; font-size: 2.5rem; font-weight: 700;
         color: var(--ink); display: grid; place-items: center;
       }
       .ttt-cell.x { color: var(--coral); }
@@ -315,7 +312,7 @@
 
       /* Aktivitas Anak section */
       .act-head { margin: 4px 0 16px; }
-      .act-head h3 { font-family: "Fredoka", sans-serif; font-size: 1.5rem; font-weight: 600; margin: 0 0 4px; }
+      .act-head h3 { font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif; font-size: 1.5rem; font-weight: 600; margin: 0 0 4px; }
       .act-head p { margin: 0; color: var(--ink-soft); font-weight: 700; max-width: 64ch; line-height: 1.5; }
       #actGrid { margin-bottom: 28px; }
       #actGrid .gart { height: 142px; }
@@ -327,11 +324,11 @@
         border: 2px solid var(--line); border-radius: 18px; padding: 14px 18px; margin-bottom: 20px;
       }
       .kiko-bar .kiko-face { font-size: 2.2rem; line-height: 1; }
-      .kiko-bar .kiko-text { margin: 0; font-family: "Fredoka", sans-serif; font-weight: 600; font-size: clamp(1.25rem, 4.5vw, 1.7rem); line-height: 1.25; }
+      .kiko-bar .kiko-text { margin: 0; font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif; font-weight: 600; font-size: clamp(1.25rem, 4.5vw, 1.7rem); line-height: 1.25; }
       .big-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 14px; max-width: 560px; margin: 0 auto; }
       .big-opt {
         border: 3px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 20px;
-        min-height: 96px; padding: 14px; display: grid; place-items: center; font-family: "Fredoka", sans-serif;
+        min-height: 96px; padding: 14px; display: grid; place-items: center; font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
         font-weight: 700; transition: transform .12s ease, border-color .12s ease, background .12s ease;
       }
       .big-opt:hover { border-color: var(--sky); }
@@ -372,9 +369,9 @@
         width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-weight: 900;
       }
       .teach-card { text-align: center; padding: 6px 0 4px; }
-      .teach-letter { font-family: "Fredoka", sans-serif; font-size: 6.2rem; font-weight: 700; line-height: 1; color: var(--coral); }
+      .teach-letter { font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif; font-size: 6.2rem; font-weight: 700; line-height: 1; color: var(--coral); }
       .teach-emoji { font-size: 64px; line-height: 1.25; }
-      .teach-word { font-family: "Fredoka", sans-serif; font-size: 1.65rem; font-weight: 600; margin: 6px 0 18px; }
+      .teach-word { font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif; font-size: 1.65rem; font-weight: 600; margin: 6px 0 18px; }
       .palette { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin: 16px 0 18px; }
       .swatch { width: 52px; height: 52px; border-radius: 50%; border: 3px solid rgba(29, 43, 56, .28); padding: 0; transition: transform .12s ease; }
       .swatch.sel { transform: scale(1.18); border-color: var(--ink); box-shadow: var(--shadow-sm); }
@@ -385,7 +382,7 @@
       .seq-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 22px; }
       .seq-box {
         width: 52px; height: 60px; border-radius: 14px; border: 3px solid var(--line); background: var(--bg);
-        font-family: "Fredoka", sans-serif; font-size: 1.6rem; font-weight: 700; display: grid; place-items: center; color: var(--ink);
+        font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif; font-size: 1.6rem; font-weight: 700; display: grid; place-items: center; color: var(--ink);
       }
       button.seq-box { cursor: pointer; padding: 0; }
       .seq-box.missing { border-style: dashed; color: var(--ink-soft); background: var(--card); }
@@ -398,7 +395,7 @@
       #eduGrid .gart { height: 142px; }
       #eduGrid .gart .big { font-size: 78px; }
       .big-visual { text-align: center; font-size: 92px; line-height: 1.15; margin: 2px 0 18px; }
-      .big-visual .cap { display: block; font-family: "Fredoka", sans-serif; font-size: 1.55rem; font-weight: 600; color: var(--ink); margin-top: 4px; }
+      .big-visual .cap { display: block; font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif; font-size: 1.55rem; font-weight: 600; color: var(--ink); margin-top: 4px; }
       .big-opt .opt-text { font-size: 1.28rem; line-height: 1.3; text-align: center; }
       .big-opt .opt-emoji { display: block; font-size: 2.1rem; line-height: 1.2; }
       .marble-zone { display: flex; gap: 16px; justify-content: center; align-items: flex-start; flex-wrap: wrap; margin-bottom: 20px; }
@@ -408,18 +405,18 @@
       .marble.b { background: radial-gradient(circle at 35% 30%, #ffb3a0, #c93325); }
       .marble.gone { opacity: .32; }
       .marble.gone::after { content: "✕"; position: absolute; inset: 0; display: grid; place-items: center; font-size: 11px; font-weight: 900; color: var(--ink); }
-      .mg-label { text-align: center; font-weight: 900; font-family: "Fredoka", sans-serif; margin-top: 8px; }
-      .mg-op { font-family: "Fredoka", sans-serif; font-size: 2rem; font-weight: 700; align-self: center; }
+      .mg-label { text-align: center; font-weight: 900; font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif; margin-top: 8px; }
+      .mg-op { font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif; font-size: 2rem; font-weight: 700; align-self: center; }
       .frac-wrap { display: grid; place-items: center; margin-bottom: 18px; }
       .frac-wrap svg { width: min(62vw, 220px); height: auto; }
-      .teach-name { font-family: "Fredoka", sans-serif; font-size: clamp(2.2rem, 8vw, 3.2rem); font-weight: 700; line-height: 1.15; color: var(--teal-dark); }
+      .teach-name { font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif; font-size: clamp(2.2rem, 8vw, 3.2rem); font-weight: 700; line-height: 1.15; color: var(--teal-dark); }
       @media (prefers-color-scheme: dark) { .teach-name { color: #35d0ba; } }
       .mix-wrap { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-bottom: 16px; }
       .mix-glass { width: 168px; height: 188px; border: 5px solid var(--ink-soft); border-top: none; border-radius: 6px 6px 44px 44px; position: relative; overflow: hidden; background: var(--card); }
       .mix-liquid { position: absolute; left: 0; right: 0; bottom: 0; height: 0; transition: height .45s ease, background-color .45s ease; }
-      .mix-result { font-family: "Fredoka", sans-serif; font-size: 1.35rem; font-weight: 600; min-height: 34px; text-align: center; }
+      .mix-result { font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif; font-size: 1.35rem; font-weight: 600; min-height: 34px; text-align: center; }
       .drop-row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-bottom: 14px; }
-      .drop-btn { min-height: 56px; border-radius: 999px; border: 3px solid rgba(29,43,56,.25); padding: 10px 22px; font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 1.05rem; color: #1d2b38; display: inline-flex; align-items: center; gap: 9px; }
+      .drop-btn { min-height: 56px; border-radius: 999px; border: 3px solid rgba(29,43,56,.25); padding: 10px 22px; font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif; font-weight: 700; font-size: 1.05rem; color: #1d2b38; display: inline-flex; align-items: center; gap: 9px; }
       .drop-btn .dot { width: 22px; height: 22px; border-radius: 50%; border: 2px solid rgba(29,43,56,.3); display: inline-block; }
       .target-pill { display: inline-flex; align-items: center; gap: 9px; background: var(--bg-soft); border: 2px solid var(--line); border-radius: 999px; padding: 8px 18px; font-weight: 900; }
       .target-pill .dot { width: 24px; height: 24px; border-radius: 50%; border: 2px solid rgba(29,43,56,.3); display: inline-block; }
@@ -433,48 +430,48 @@
       .tug .marker { position: absolute; top: 40px; font-size: 2rem; transform: translateX(-50%); transition: left .45s ease; z-index: 2; }
       .tug .tug-label { position: absolute; top: 6px; font-size: .8rem; font-weight: 900; color: var(--ink-soft); }
       .shelf { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 12px; margin-bottom: 18px; }
-      .shelf-item { border: 3px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 18px; padding: 12px 8px; min-height: 112px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-family: "Fredoka", sans-serif; font-weight: 600; }
+      .shelf-item { border: 3px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 18px; padding: 12px 8px; min-height: 112px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif; font-weight: 600; }
       .shelf-item .e { font-size: 2.4rem; line-height: 1.15; }
-      .shelf-item .p { font-size: .82rem; font-weight: 800; color: var(--ink-soft); font-family: "Nunito", sans-serif; }
+      .shelf-item .p { font-size: .82rem; font-weight: 800; color: var(--ink-soft); font-family: ui-rounded, system-ui, sans-serif; }
       .basket { background: var(--bg-soft); border: 2px solid var(--line); border-radius: 16px; padding: 12px 16px; margin-bottom: 18px; }
       .basket .b-title { font-weight: 900; margin-bottom: 6px; }
       .basket .b-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 3px 0; font-weight: 800; }
       .basket .b-minus { min-height: 44px; min-width: 44px; border-radius: 12px; border: 2px solid var(--line); background: var(--card); color: var(--ink); font-weight: 900; padding: 6px 12px; }
       .money-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin: 14px 0 6px; }
-      .money-btn { min-width: 132px; min-height: 64px; border-radius: 12px; border: 3px dashed rgba(29,43,56,.45); font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 1.15rem; color: #1d2b38; }
+      .money-btn { min-width: 132px; min-height: 64px; border-radius: 12px; border: 3px dashed rgba(29,43,56,.45); font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif; font-weight: 700; font-size: 1.15rem; color: #1d2b38; }
       .money-btn.m1 { background: #ffe08a; } .money-btn.m2 { background: #a8d8ff; } .money-btn.m3 { background: #ffc7dd; }
-      .paid-line { text-align: center; font-family: "Fredoka", sans-serif; font-size: 1.3rem; font-weight: 600; }
+      .paid-line { text-align: center; font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif; font-size: 1.3rem; font-weight: 600; }
 
       /* Fase 2 games: Word Rush, Jago Akor, Bangun Ruang, Petualangan Aman */
-      .wr-word { font-family: "Fredoka", sans-serif; font-weight: 700; font-size: clamp(2.4rem, 9vw, 3.8rem); text-align: center; margin: 4px 0 6px; letter-spacing: .5px; }
+      .wr-word { font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif; font-weight: 700; font-size: clamp(2.4rem, 9vw, 3.8rem); text-align: center; margin: 4px 0 6px; letter-spacing: .5px; }
       .wr-sub { text-align: center; font-weight: 800; color: var(--ink-soft); margin: 0 0 10px; }
       .wr-row { display: flex; gap: 10px; justify-content: center; align-items: stretch; flex-wrap: wrap; }
       .wr-input {
         width: min(78vw, 380px); padding: 14px 18px; font-size: 1.5rem; font-weight: 800; text-align: center;
         border: 3px solid var(--line); border-radius: 16px; background: var(--bg); color: var(--ink);
-        font-family: "Fredoka", sans-serif;
+        font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
       }
       .wr-feed { min-height: 32px; text-align: center; font-weight: 900; font-size: 1.1rem; margin-top: 14px; line-height: 1.45; }
       .lvl-grid { display: grid; gap: 12px; max-width: 520px; margin: 0 auto; }
       .lvl-t { display: block; font-size: 1.35rem; line-height: 1.2; }
-      .lvl-d { display: block; font-family: "Nunito", sans-serif; font-weight: 700; font-size: .92rem; color: var(--ink-soft); margin-top: 3px; line-height: 1.4; }
+      .lvl-d { display: block; font-family: ui-rounded, system-ui, sans-serif; font-weight: 700; font-size: .92rem; color: var(--ink-soft); margin-top: 3px; line-height: 1.4; }
 
       .chord-pal { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 12px; }
       .chord-btn {
         min-width: 64px; min-height: 56px; padding: 8px 14px; border-radius: 16px; border: 3px solid var(--line);
-        background: var(--bg); color: var(--ink); font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 1.25rem;
+        background: var(--bg); color: var(--ink); font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif; font-weight: 700; font-size: 1.25rem;
         transition: transform .12s ease, border-color .12s ease, background .12s ease;
       }
-      .chord-btn small { display: block; font-family: "Nunito", sans-serif; font-size: .68rem; font-weight: 900; letter-spacing: .4px; color: var(--ink-soft); }
+      .chord-btn small { display: block; font-family: ui-rounded, system-ui, sans-serif; font-size: .68rem; font-weight: 900; letter-spacing: .4px; color: var(--ink-soft); }
       .chord-btn.sel { border-color: var(--sun-dark); background: var(--bg-soft); transform: scale(1.07); }
       .chord-info { text-align: center; font-weight: 800; color: var(--ink-soft); min-height: 26px; margin: 0 auto 16px; max-width: 560px; line-height: 1.5; }
       .chord-board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 560px; margin: 0 auto 18px; }
       .chord-box {
         min-height: 72px; border-radius: 16px; border: 3px dashed var(--line); background: var(--bg); color: var(--ink-soft);
-        font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 1.3rem; position: relative; padding: 16px 6px 8px;
+        font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif; font-weight: 700; font-size: 1.3rem; position: relative; padding: 16px 6px 8px;
         transition: transform .12s ease, border-color .12s ease, background .12s ease;
       }
-      .chord-box .beat { position: absolute; top: 4px; left: 9px; font-family: "Nunito", sans-serif; font-size: .64rem; font-weight: 900; letter-spacing: .3px; color: var(--ink-soft); }
+      .chord-box .beat { position: absolute; top: 4px; left: 9px; font-family: ui-rounded, system-ui, sans-serif; font-size: .64rem; font-weight: 900; letter-spacing: .3px; color: var(--ink-soft); }
       .chord-box.filled { border-style: solid; border-color: var(--teal); background: #d9f5e3; color: var(--teal-dark); }
       .chord-box.locked { border-style: solid; border-color: var(--sun-dark); background: var(--bg-soft); color: var(--ink); }
       .chord-box.playing { border-color: var(--coral); border-style: solid; transform: scale(1.08); box-shadow: var(--shadow-sm); }
@@ -491,7 +488,7 @@
       @media (prefers-color-scheme: dark) { .shape-data .sd b { color: var(--sun); } }
       .net-note { max-width: 460px; text-align: center; font-weight: 800; color: var(--ink-soft); line-height: 1.55; padding: 10px 6px; }
       .obs-log { background: var(--bg); border: 2px solid var(--line); border-radius: 18px; padding: 14px 18px; margin-top: 20px; }
-      .obs-log h4 { margin: 0 0 4px; font-family: "Fredoka", sans-serif; font-size: 1.12rem; font-weight: 600; }
+      .obs-log h4 { margin: 0 0 4px; font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif; font-size: 1.12rem; font-weight: 600; }
       .obs-log .obs-prog { margin: 0 0 8px; font-weight: 800; color: var(--ink-soft); }
       .obs-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 6px 0; font-weight: 800; border-top: 1.5px dashed var(--line); }
       .obs-check { font-weight: 900; color: var(--teal-dark); white-space: nowrap; }
@@ -532,7 +529,7 @@
         background: #0b3d3a; color: #eafaf5; border-radius: 20px;
         padding: 10px 14px; margin-top: 14px; box-shadow: var(--shadow);
       }
-      .logo { font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 1.45rem; color: #fff; text-decoration: none; letter-spacing: .2px; }
+      .logo { font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif; font-weight: 700; font-size: 1.45rem; color: #fff; text-decoration: none; letter-spacing: .2px; }
       .logo span { color: var(--sun); }
       .tabs { display: flex; gap: 6px; margin: 0 auto; }
       .tab {
@@ -662,6 +659,56 @@
       .rest-card h3 { font-size: 1.8rem; margin: 10px 0 8px; color: #fff; }
       .rest-card p { font-weight: 600; line-height: 1.55; color: #cfe8e1; }
 
+
+      /* ===== Poles eye-catching 2027-01-01 (permintaan taz) =====
+         Hero ringkas, kartu gradien + emoji besar, badge BARU.
+         Layar pertama portrait: strip + awal kartu tetap terlihat. */
+      body { background: linear-gradient(180deg, var(--bg) 0, var(--bg-soft) 420px, var(--bg) 900px); }
+      .logo { font-weight: 900; letter-spacing: -.5px; }
+      .showcase { background: linear-gradient(135deg, #0b3d3a 0%, #0e5a50 55%, #12836f 100%); border: 3px solid rgba(255,255,255,.25); }
+      .show-art { background-image: radial-gradient(circle at 30% 25%, rgba(255,255,255,.55), transparent 55%); }
+      .show-info h1 { font-weight: 900; letter-spacing: -.5px; text-shadow: 0 2px 0 rgba(0,0,0,.18); }
+      .btn-big { background: linear-gradient(180deg, #ff6a4d, var(--coral)); box-shadow: 0 5px 0 var(--coral-dark), var(--shadow-sm); }
+      .btn-big:active { box-shadow: 0 2px 0 var(--coral-dark); }
+      .gcard { border-width: 3px; border-radius: 26px; }
+      .gcard:hover { transform: translateY(-5px) rotate(-.4deg); }
+      .gcard:active { transform: scale(.985); }
+      .gart { height: 140px; background-image: radial-gradient(circle at 28% 22%, rgba(255,255,255,.75), transparent 55%), linear-gradient(160deg, transparent 55%, rgba(0,0,0,.10)); }
+      .gart .big { font-size: 74px; transition: transform .18s ease; }
+      .gcard:hover .gart .big { transform: scale(1.14) rotate(-5deg); }
+      .gbody h3 { font-weight: 900; letter-spacing: -.3px; }
+      .play-btn { background: linear-gradient(180deg, #12a18c, var(--teal)); box-shadow: 0 4px 0 var(--teal-dark); font-weight: 800; }
+      .play-btn:active { box-shadow: 0 1px 0 var(--teal-dark); }
+      .badge-baru {
+        position: absolute; top: 12px; left: 52px; z-index: 2;
+        background: linear-gradient(180deg, #ffd94d, #ffb92e); color: #5c3d00;
+        font-size: .7rem; font-weight: 900; letter-spacing: 1px;
+        padding: 4px 10px; border-radius: 999px; transform: rotate(-6deg);
+        box-shadow: 0 3px 8px rgba(0,0,0,.22); border: 2px solid #fff3d6;
+      }
+      .tile .tile-art { position: relative; background-image: radial-gradient(circle at 28% 22%, rgba(255,255,255,.7), transparent 55%); font-size: 52px; }
+      .tile:active .tile-art { transform: scale(.95); }
+      .tile-badge { top: 6px; left: auto; right: 6px; font-size: .58rem; padding: 2px 7px; }
+      .chip.active { background: linear-gradient(180deg, #ff6a4d, var(--coral)); border-color: var(--coral-dark); color: #fff; }
+      @media (max-width: 760px) {
+        .showcase { margin-top: 10px; border-radius: 24px; }
+        .show-art { min-height: 96px; }
+        .show-art .show-emoji { font-size: 68px; }
+        .show-art .ring.r1 { width: 150px; height: 150px; }
+        .show-art .ring.r2 { width: 215px; height: 215px; }
+        .show-info { padding: 14px 16px 16px; gap: 8px; }
+        .show-info h1 { font-size: 1.35rem; }
+        .show-info p { font-size: .88rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .mascot-mini { display: none; }
+        .btn-big { padding: 12px 22px; font-size: 1rem; }
+        .strip-head { margin: 12px 2px 4px; } .strip-head h2 { font-size: 1.2rem; } .toolbar h2 { font-size: 1.25rem; }
+        .strip { padding-bottom: 8px; }
+        .tile { width: 84px; }
+        .tile .tile-art { height: 68px; font-size: 42px; }
+        .toolbar { margin: 14px 0 4px; }
+        .chips { margin: 8px 0 12px; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; } .chip { flex: 0 0 auto; }
+        .grid { gap: 14px; }
+      }
       .reduce-motion *, .reduce-motion *::before, .reduce-motion *::after { animation-duration: .001s !important; transition-duration: .001s !important; }
       .reduce-motion { scroll-behavior: auto; }
     </style>
@@ -925,6 +972,7 @@
           <article class="gcard${g.id === selectedId ? " selected-card" : ""}" data-id="${g.id}">
             <div class="gart" style="background:${g.art}" data-select="${g.id}" role="button" tabindex="0" aria-label="Pilih ${g.name}">
               <span class="big" aria-hidden="true">${g.icon}</span>
+              ${g.baru ? '<span class="badge-baru">BARU</span>' : ""}
               ${favBtnHTML(g)}
               <span class="stars" aria-hidden="true">${starHTML(starStore[g.id] || 0)}</span>
               <span class="sr-only">Bintang terbaikmu: ${starStore[g.id] || 0} dari 3</span>
@@ -940,7 +988,7 @@
       function tileHTML(g) {
         return `
           <button class="tile${g.id === selectedId ? " selected" : ""}" data-tile="${g.id}" aria-pressed="${g.id === selectedId}" aria-label="Pilih ${g.name}">
-            <span class="tile-art" style="background:${g.art}"><span aria-hidden="true">${g.icon}</span></span>
+            <span class="tile-art" style="background:${g.art}"><span aria-hidden="true">${g.icon}</span>${g.baru ? '<span class="badge-baru tile-badge">BARU</span>' : ""}</span>
             <span class="tile-name">${g.name}</span>
           </button>`;
       }

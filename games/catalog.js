@@ -43,5 +43,11 @@ window.GAME_CATALOG = [
   "kode.js",
   "durian.js",
   "warungkopi.js",
-  "arca.js"
+  "arca.js",
+  "gabung-buah.js",
+  "congklak.js",
+  "awas-angkot.js",
+  "jaga-kebun.js",
+  "tumpuk-candi.js",
+  "tangram.js"
 ];

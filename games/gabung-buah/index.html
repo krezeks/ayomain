@@ -1,0 +1,972 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>Gabung Buah Nusantara — Portal Game Semua Umur</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(180deg,#e8f4fb,#fdf3d8);color:#162a38;-webkit-tap-highlight-color:transparent;min-height:100vh}
+button{font-family:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:14px 14px 40px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.back{display:inline-flex;align-items:center;gap:6px;background:#fff;border:2px solid #d5e6f0;color:#162a38;font-weight:800;font-size:13px;padding:8px 14px;border-radius:999px;text-decoration:none;box-shadow:0 2px 6px rgba(22,42,56,.10)}
+.top h1{font-size:20px;margin:0;font-weight:900}
+.top .stars{margin-left:auto;color:#d99109;font-weight:900;letter-spacing:2px}
+.-translate-x-1\/2{transform:translateX(-50%)}
+.absolute{position:absolute}
+.active\:translate-y-0\.5:active{transform:translateY(2px)}
+.backdrop-blur-xs{backdrop-filter:blur(2px)}
+.bg-\[\#0c4440\]{background:#0c4440}
+.bg-\[\#15803d\]{background:#15803d}
+.bg-\[\#162a38\]\/82{background:rgba(22,42,56,0.82)}
+.bg-\[\#162a38\]\/84{background:rgba(22,42,56,0.84)}
+.bg-\[\#162a38\]\/95{background:rgba(22,42,56,0.95)}
+.bg-\[\#7c39b8\]{background:#7c39b8}
+.bg-\[\#d63a2b\]{background:#d63a2b}
+.bg-\[\#dff2fd\]{background:#dff2fd}
+.bg-\[\#e6f7ef\]{background:#e6f7ef}
+.bg-\[\#e8f7f3\]{background:#e8f7f3}
+.bg-\[\#f4e5d2\]{background:#f4e5d2}
+.bg-\[\#fdeceb\]{background:#fdeceb}
+.bg-\[\#fdf6e6\]{background:#fdf6e6}
+.bg-\[\#fdf9ff\]{background:#fdf9ff}
+.bg-\[\#ffb92e\]{background:#ffb92e}
+.bg-\[\#fff3d6\]{background:#fff3d6}
+.bg-\[\#fff5d6\]{background:#fff5d6}
+.bg-\[\#fff6e3\]{background:#fff6e3}
+.bg-white{background:#fff}
+.bg-white\/85{background:rgba(255,255,255,.85)}
+.block{display:block}
+.border{border:1px solid #d5e6f0}
+.border-2{border:2px solid #d5e6f0}
+.border-\[\#9dd1a3\]{border-color:#9dd1a3}
+.border-\[\#b1daf5\]{border-color:#b1daf5}
+.border-\[\#b1e3cc\]{border-color:#b1e3cc}
+.border-\[\#b5e0d4\]{border-color:#b5e0d4}
+.border-\[\#b8d4e3\]{border-color:#b8d4e3}
+.border-\[\#cfe2ee\]{border-color:#cfe2ee}
+.border-\[\#d5c5a3\]{border-color:#d5c5a3}
+.border-\[\#d5e6f0\]{border-color:#d5e6f0}
+.border-\[\#d6c29f\]{border-color:#d6c29f}
+.border-\[\#d8c8eb\]{border-color:#d8c8eb}
+.border-\[\#dec2a0\]{border-color:#dec2a0}
+.border-\[\#ebd094\]{border-color:#ebd094}
+.border-\[\#ebd5a7\]{border-color:#ebd5a7}
+.border-\[\#edd285\]{border-color:#edd285}
+.border-\[\#f2b8b3\]{border-color:#f2b8b3}
+.bottom-3{bottom:12px}
+.cursor-crosshair{cursor:crosshair}
+.cursor-grab{cursor:grab}
+.cursor-pointer{cursor:pointer}
+.flex{display:flex}
+.flex-col{flex-direction:column}
+.flex-wrap{flex-wrap:wrap}
+.font-black{font-weight:900}
+.font-bold{font-weight:700}
+.font-extrabold{font-weight:800}
+.gap-0\.5{gap:2px}
+.gap-1{gap:4px}
+.gap-1\.5{gap:6px}
+.gap-2{gap:8px}
+.gap-2\.5{gap:10px}
+.gap-3{gap:12px}
+.gap-x-1\.5{column-gap:6px}
+.gap-y-1{row-gap:4px}
+.grid{display:grid}
+.grid-cols-2{grid-template-columns:repeat(2,1fr)}
+.grid-cols-3{grid-template-columns:repeat(3,1fr)}
+.h-10{height:40px}
+.h-2\.5{height:10px}
+.hidden{display:none !important}
+.hover\:brightness-105:hover{filter:brightness(1.05)}
+.hover\:brightness-110:hover{filter:brightness(1.1)}
+.hover\:opacity-100:hover{opacity:1}
+.inline-block{display:inline-block}
+.inset-0{top:0;right:0;bottom:0;left:0}
+.items-center{align-items:center}
+.justify-between{justify-content:space-between}
+.justify-center{justify-content:center}
+.leading-snug{line-height:1.35}
+.leading-tight{line-height:1.2}
+.left-1\/2{left:50%}
+.max-w-\[400px\]{max-width:400px}
+.max-w-\[420px\]{max-width:420px}
+.max-w-\[640px\]{max-width:640px}
+.max-w-\[680px\]{max-width:680px}
+.max-w-xl{max-width:576px}
+.min-w-0{min-width:0}
+.ml-2{margin-left:8px}
+.mt-2{margin-top:8px}
+.opacity-70{opacity:.7}
+.p-1{padding:4px}
+.p-2{padding:8px}
+.p-6{padding:24px}
+.px-1{padding-left:4px;padding-right:4px}
+.px-1\.5{padding-left:6px;padding-right:6px}
+.px-2{padding-left:8px;padding-right:8px}
+.px-2\.5{padding-left:10px;padding-right:10px}
+.px-3{padding-left:12px;padding-right:12px}
+.px-3\.5{padding-left:14px;padding-right:14px}
+.px-4{padding-left:16px;padding-right:16px}
+.px-6{padding-left:24px;padding-right:24px}
+.py-0\.5{padding-top:2px;padding-bottom:2px}
+.py-1{padding-top:4px;padding-bottom:4px}
+.py-1\.5{padding-top:6px;padding-bottom:6px}
+.py-2{padding-top:8px;padding-bottom:8px}
+.py-2\.5{padding-top:10px;padding-bottom:10px}
+.relative{position:relative}
+.ring-2{box-shadow:0 0 0 2px #ffb92e}
+.rounded{border-radius:6px}
+.rounded-2xl{border-radius:18px}
+.rounded-\[24px\]{border-radius:24px}
+.rounded-\[28px\]{border-radius:28px}
+.rounded-full{border-radius:999px}
+.rounded-xl{border-radius:14px}
+.shadow{box-shadow:0 4px 12px rgba(22,42,56,.14)}
+.shadow-lg{box-shadow:0 10px 24px rgba(22,42,56,.18)}
+.shadow-md{box-shadow:0 6px 16px rgba(22,42,56,.16)}
+.shadow-sm{box-shadow:0 2px 6px rgba(22,42,56,.12)}
+.shadow-xl{box-shadow:0 16px 36px rgba(22,42,56,.22)}
+.shrink-0{flex-shrink:0}
+.text-2xl{font-size:24px}
+.text-5xl{font-size:48px}
+.text-\[\#0b4d32\]{color:#0b4d32}
+.text-\[\#0c2d42\]{color:#0c2d42}
+.text-\[\#0c4440\]{color:#0c4440}
+.text-\[\#162a38\]{color:#162a38}
+.text-\[\#3a2505\]{color:#3a2505}
+.text-\[\#4b6578\]{color:#4b6578}
+.text-\[\#593a00\]{color:#593a00}
+.text-\[\#5c3d00\]{color:#5c3d00}
+.text-\[\#8c1d13\]{color:#8c1d13}
+.text-\[\#a86b00\]{color:#a86b00}
+.text-\[\#cfe6f0\]{color:#cfe6f0}
+.text-\[\#d63a2b\]{color:#d63a2b}
+.text-\[\#ffb92e\]{color:#ffb92e}
+.text-\[10px\]{font-size:10px}
+.text-\[11px\]{font-size:11px}
+.text-base{font-size:16px}
+.text-center{text-align:center}
+.text-left{text-align:left}
+.text-lg{font-size:18px}
+.text-sm{font-size:14px}
+.text-white{color:#fff}
+.text-xl{font-size:20px}
+.text-xs{font-size:12px}
+.touch-none{touch-action:none}
+.tracking-widest{letter-spacing:.12em}
+.transition-all{transition:all .15s ease}
+.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.w-11{width:44px}
+.w-2\.5{width:10px}
+.w-full{width:100%}
+.whitespace-nowrap{white-space:nowrap}
+@media(min-width:640px){.sm\:text-sm{font-size:14px}.sm\:grid-cols-4{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="../../">← Semua Game</a><h1>🍉 Gabung Buah Nusantara</h1><span class="stars" id="topStars">☆☆☆</span></div>
+  <div id="mount"></div>
+</div>
+<script>
+// Shared lightweight engine utilities for ayomain. 6-Game Pack
+// Zero external dependencies: Web Audio SFX, Local Storage, Particles, Canvas DPR helpers
+
+window.AyoEngine = (function () {
+  const STORE_KEY = 'ayomain_6games_pack_v1'; // rekor lokal; bintang disatukan ke store portal di bawah
+  let soundOn = true;
+  let audioCtx = null;
+
+  function loadStore() {
+    try {
+      return JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function saveStore(data) {
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify(data));
+    } catch (_) {}
+  }
+
+  function getBest(gameId) {
+    const s = loadStore();
+    return (s.best && s.best[gameId]) || 0;
+  }
+
+  function setBest(gameId, score, stars) {
+    const s = loadStore();
+    s.best = s.best || {};
+    s.stars = s.stars || {};
+    const prev = s.best[gameId] || 0;
+    const isNew = score > prev;
+    if (isNew) s.best[gameId] = score;
+    if (typeof stars === 'number') {
+      s.stars[gameId] = Math.max(s.stars[gameId] || 0, Math.min(3, stars));
+    }
+    saveStore(s);
+    // Satukan bintang dengan sistem portal (ayomain.stars) agar satu sistem.
+    if (typeof stars === 'number') {
+      try {
+        const ps = JSON.parse(localStorage.getItem('ayomain.stars') || '{}');
+        ps[gameId] = Math.max(ps[gameId] || 0, Math.min(3, stars));
+        localStorage.setItem('ayomain.stars', JSON.stringify(ps));
+      } catch (_) {}
+    }
+    if (typeof window.onAyoProgressUpdate === 'function') {
+      window.onAyoProgressUpdate();
+    }
+    return { isNew, best: s.best[gameId], stars: s.stars[gameId] || 0 };
+  }
+
+  function getStars(gameId) {
+    const s = loadStore();
+    return (s.stars && s.stars[gameId]) || 0;
+  }
+
+  function setSound(v) {
+    soundOn = !!v;
+  }
+
+  function isSoundOn() {
+    return soundOn;
+  }
+
+  function getAudio() {
+    if (!soundOn) return null;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function tone(freq, dur = 0.09, type = 'sine', vol = 0.09, slideTo = null) {
+    const ctx = getAudio();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, now + dur);
+    gain.gain.setValueAtTime(vol, now);
+    gain.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + dur + 0.01);
+  }
+
+  const sfx = {
+    pop(pitch = 1) {
+      tone(340 * pitch, 0.09, 'sine', 0.11, 620 * pitch);
+    },
+    merge(tier = 0) {
+      const scale = [261.6, 293.7, 329.6, 392.0, 440.0, 523.3, 587.3, 659.3, 784.0, 880.0];
+      const f = scale[tier % scale.length];
+      tone(f, 0.14, 'triangle', 0.12, f * 1.25);
+      setTimeout(() => tone(f * 1.5, 0.12, 'sine', 0.08), 55);
+    },
+    wood(pitch = 1) {
+      tone(420 * pitch, 0.055, 'triangle', 0.13, 180 * pitch);
+    },
+    hop() {
+      tone(300, 0.08, 'sine', 0.09, 540);
+    },
+    coin() {
+      tone(880, 0.07, 'sine', 0.09);
+      setTimeout(() => tone(1318, 0.11, 'sine', 0.09), 55);
+    },
+    shoot() {
+      tone(620, 0.06, 'square', 0.05, 220);
+    },
+    boom() {
+      tone(140, 0.18, 'sawtooth', 0.1, 45);
+    },
+    perfect(streak = 1) {
+      const notes = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.5];
+      const f = notes[Math.min(notes.length - 1, Math.max(0, streak - 1))];
+      tone(f, 0.18, 'triangle', 0.12);
+      setTimeout(() => tone(f * 1.25, 0.16, 'sine', 0.08), 65);
+    },
+    snap() {
+      tone(580, 0.08, 'triangle', 0.11, 860);
+    },
+    win() {
+      [523, 659, 784, 1046].forEach((n, i) => {
+        setTimeout(() => tone(n, 0.18, 'triangle', 0.11), i * 85);
+      });
+    },
+    lose() {
+      [340, 290, 220].forEach((n, i) => {
+        setTimeout(() => tone(n, 0.16, 'sawtooth', 0.07), i * 110);
+      });
+    }
+  };
+
+  function setupCanvas(canvas, logicalW, logicalH) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(logicalW * dpr);
+    canvas.height = Math.round(logicalH * dpr);
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return ctx;
+  }
+
+  function createParticles() {
+    const list = [];
+    return {
+      burst(x, y, color, count = 12, speed = 3.5) {
+        for (let i = 0; i < count; i++) {
+          const a = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+          const sp = speed * (0.5 + Math.random() * 0.9);
+          list.push({
+            x, y,
+            vx: Math.cos(a) * sp,
+            vy: Math.sin(a) * sp - 1.2,
+            r: 3 + Math.random() * 4,
+            color: Array.isArray(color) ? color[i % color.length] : color,
+            life: 1,
+            decay: 0.025 + Math.random() * 0.02
+          });
+        }
+      },
+      updateAndDraw(ctx) {
+        for (let i = list.length - 1; i >= 0; i--) {
+          const p = list[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.12;
+          p.life -= p.decay;
+          if (p.life <= 0) { list.splice(i, 1); continue; }
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r * p.life, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      },
+      clear() { list.length = 0; }
+    };
+  }
+
+  function createFloatTexts() {
+    const items = [];
+    return {
+      add(x, y, text, color = '#ffffff') {
+        items.push({ x, y, text, color, life: 1 });
+      },
+      updateAndDraw(ctx) {
+        for (let i = items.length - 1; i >= 0; i--) {
+          const t = items[i];
+          t.y -= 1.0;
+          t.life -= 0.022;
+          if (t.life <= 0) { items.splice(i, 1); continue; }
+          ctx.save();
+          ctx.globalAlpha = Math.min(1, t.life * 1.4);
+          ctx.font = '900 15px ui-rounded, system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.lineWidth = 3.5;
+          ctx.strokeStyle = 'rgba(15, 28, 38, 0.75)';
+          ctx.strokeText(t.text, t.x, t.y);
+          ctx.fillStyle = t.color;
+          ctx.fillText(t.text, t.x, t.y);
+          ctx.restore();
+        }
+      },
+      clear() { items.length = 0; }
+    };
+  }
+
+  return {
+    getBest,
+    setBest,
+    getStars,
+    setSound,
+    isSoundOn,
+    sfx,
+    setupCanvas,
+    createParticles,
+    createFloatTexts,
+  };
+})();
+
+
+window.AyoGames = window.AyoGames || {};
+window.AyoGames['gabung-buah'] = {
+  id: 'gabung-buah',
+  title: 'Gabung Buah Nusantara',
+  emoji: '🍉',
+  age: '5+',
+  category: 'Physics Merge',
+  accent: '#d63a2b',
+  bg: '#fff0d9',
+  desc: 'Jatuhkan & gabungkan buah lokal dari Duku sampai Durian Raja!',
+
+  mount(container) {
+    const W = 400;
+    const H = 540;
+    const BOX_L = 32;
+    const BOX_R = 368;
+    const BOX_T = 92;
+    const BOX_B = 508;
+    const DANGER_Y = 128;
+
+    const FRUITS = [
+      { name: 'Duku', r: 15, pts: 4, fill: '#f0cf90', rim: '#c79b52', cheek: '#f79c8b', type: 'duku' },
+      { name: 'Rambutan', r: 21, pts: 10, fill: '#e03a3a', rim: '#a31b1b', cheek: '#ffd166', type: 'rambutan' },
+      { name: 'Manggis', r: 27, pts: 20, fill: '#6c2969', rim: '#451443', cheek: '#f79ac0', type: 'manggis' },
+      { name: 'Salak', r: 33, pts: 35, fill: '#945229', rim: '#5e2e11', cheek: '#f2a879', type: 'salak' },
+      { name: 'Mangga', r: 40, pts: 55, fill: '#f7a51b', rim: '#c47506', cheek: '#ff7059', type: 'mangga' },
+      { name: 'Nanas', r: 47, pts: 85, fill: '#f2c729', rim: '#bd8f08', cheek: '#ff8a5b', type: 'nanas' },
+      { name: 'Kelapa', r: 55, pts: 130, fill: '#3ca34c', rim: '#1f6e2c', cheek: '#a9f0b3', type: 'kelapa' },
+      { name: 'Semangka', r: 64, pts: 200, fill: '#237a37', rim: '#114d1f', cheek: '#ff7a8a', type: 'semangka' },
+      { name: 'Durian Raja', r: 74, pts: 350, fill: '#a9ba2b', rim: '#6b7811', cheek: '#ffe66d', type: 'durian' },
+    ];
+
+    container.innerHTML = `
+      <div class="flex flex-col items-center gap-3 w-full">
+        <div class="w-full max-w-[420px] flex flex-wrap items-center justify-between gap-2 px-1">
+          <div class="flex items-center gap-1.5">
+            <div class="whitespace-nowrap px-3 py-1.5 rounded-2xl bg-[#fff6e3] border-2 border-[#ebd5a7] text-[#3a2505] text-xs font-black">
+              Skor: <span id="gbScore" class="text-sm">0</span>
+            </div>
+            <div class="whitespace-nowrap px-3 py-1.5 rounded-2xl bg-[#e8f7f3] border-2 border-[#b5e0d4] text-[#0c4440] text-xs font-black">
+              Rekor: <span id="gbBest">${AyoEngine.getBest('gabung-buah')}</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <div class="whitespace-nowrap flex items-center gap-1 px-2.5 py-1.5 rounded-2xl bg-white border-2 border-[#d5e6f0] text-xs font-extrabold text-[#162a38]">
+              <span>Next:</span>
+              <span id="gbNextName" class="text-[#d63a2b]">Duku</span>
+            </div>
+            <button id="gbRestart" class="whitespace-nowrap px-3 py-1.5 rounded-full bg-[#d63a2b] text-white text-xs font-black cursor-pointer hover:brightness-110">↻ Ulang</button>
+          </div>
+        </div>
+
+        <div class="relative w-full max-w-[400px]">
+          <canvas id="gbCanvas" style="width:100%; height:auto; aspect-ratio:400/540;" class="rounded-[24px] border-2 border-[#d6c29f] shadow-lg touch-none cursor-crosshair block bg-[#fdf6e6]"></canvas>
+          <div id="gbOverlay" class="hidden absolute inset-0 rounded-[24px] bg-[#162a38]/82 backdrop-blur-xs flex flex-col items-center justify-center p-6 text-center text-white gap-3">
+            <div class="text-5xl">🍉</div>
+            <h3 class="text-2xl font-black">Keranjang Penuh!</h3>
+            <p class="text-sm text-[#cfe6f0]">Skor Akhirmu: <strong id="gbFinalScore" class="text-[#ffb92e] text-lg">0</strong></p>
+            <div id="gbFinalStars" class="text-2xl tracking-widest text-[#ffb92e]">☆☆☆</div>
+            <button id="gbPlayAgain" class="mt-2 px-6 py-2.5 rounded-full bg-[#ffb92e] text-[#162a38] font-black text-sm shadow-md cursor-pointer hover:brightness-105">▶ Main Lagi</button>
+          </div>
+        </div>
+
+        <!-- Evolution Guide -->
+        <div class="w-full max-w-[420px] px-2.5 py-2 rounded-2xl bg-white/85 border border-[#d5e6f0] flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 text-[10px] font-bold text-[#4b6578]">
+          ${FRUITS.map((f, i) => `<span class="shrink-0 flex items-center gap-0.5"><span class="inline-block w-2.5 h-2.5 rounded-full" style="background:${f.fill};border:1px solid ${f.rim}"></span>${f.name}${i < FRUITS.length - 1 ? ' →' : ''}</span>`).join('')}
+        </div>
+      </div>
+    `;
+
+    const canvas = container.querySelector('#gbCanvas');
+    const ctx = AyoEngine.setupCanvas(canvas, W, H);
+    const particles = AyoEngine.createParticles();
+    const floatTexts = AyoEngine.createFloatTexts();
+
+    let balls = [];
+    let score = 0;
+    let aimX = W / 2;
+    let currentTier = 0;
+    let nextTier = 1;
+    let cooldown = 0;
+    let gameOver = false;
+    let dangerTimer = 0;
+    let comboCount = 0;
+    let comboTimer = 0;
+    let nextId = 1;
+    let rafId = null;
+    let destroyed = false;
+
+    function pickSpawnTier() {
+      // Spawn from tiers 0..3 (Duku, Rambutan, Manggis, Salak)
+      const r = Math.random();
+      if (r < 0.36) return 0;
+      if (r < 0.68) return 1;
+      if (r < 0.88) return 2;
+      return 3;
+    }
+
+    function updateHUD() {
+      container.querySelector('#gbScore').textContent = score;
+      container.querySelector('#gbBest').textContent = Math.max(score, AyoEngine.getBest('gabung-buah'));
+      container.querySelector('#gbNextName').textContent = FRUITS[nextTier].name;
+    }
+
+    function resetGame() {
+      balls = [];
+      score = 0;
+      aimX = W / 2;
+      currentTier = 0;
+      nextTier = pickSpawnTier();
+      cooldown = 0;
+      gameOver = false;
+      dangerTimer = 0;
+      comboCount = 0;
+      comboTimer = 0;
+      particles.clear();
+      floatTexts.clear();
+      container.querySelector('#gbOverlay').classList.add('hidden');
+      updateHUD();
+    }
+
+    function dropFruit() {
+      if (gameOver || cooldown > 0) return;
+      const f = FRUITS[currentTier];
+      const clampedX = Math.max(BOX_L + f.r + 2, Math.min(BOX_R - f.r - 2, aimX));
+      balls.push({
+        id: nextId++,
+        tier: currentTier,
+        x: clampedX,
+        y: BOX_T - 12,
+        vx: (Math.random() - 0.5) * 0.4,
+        vy: 1.2,
+        r: f.r,
+        rot: 0,
+        vrot: 0,
+        scale: 1.15,
+        age: 0,
+      });
+      AyoEngine.sfx.pop(1.15 - currentTier * 0.08);
+      currentTier = nextTier;
+      nextTier = pickSpawnTier();
+      cooldown = 22;
+      updateHUD();
+    }
+
+    function drawFruit(x, y, tier, rot, scale = 1) {
+      const f = FRUITS[tier];
+      const r = f.r * scale;
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rot);
+
+      // Spiky outer aura for Rambutan or Durian
+      if (f.type === 'rambutan' || f.type === 'durian') {
+        const spikes = f.type === 'durian' ? 14 : 16;
+        ctx.fillStyle = f.type === 'durian' ? '#8c9c1c' : '#d62828';
+        for (let i = 0; i < spikes; i++) {
+          const a = (Math.PI * 2 * i) / spikes;
+          ctx.beginPath();
+          ctx.moveTo(Math.cos(a - 0.14) * (r - 2), Math.sin(a - 0.14) * (r - 2));
+          ctx.lineTo(Math.cos(a) * (r + (f.type === 'durian' ? 7 : 5)), Math.sin(a) * (r + (f.type === 'durian' ? 7 : 5)));
+          ctx.lineTo(Math.cos(a + 0.14) * (r - 2), Math.sin(a + 0.14) * (r - 2));
+          ctx.closePath();
+          ctx.fill();
+        }
+      }
+
+      // Main body circle
+      ctx.beginPath();
+      ctx.arc(0, 0, r, 0, Math.PI * 2);
+      ctx.fillStyle = f.fill;
+      ctx.fill();
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = f.rim;
+      ctx.stroke();
+
+      // Texture details per fruit
+      if (f.type === 'semangka') {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(0, 0, r - 1, 0, Math.PI * 2);
+        ctx.clip();
+        ctx.strokeStyle = '#104a1e';
+        ctx.lineWidth = 6;
+        for (let ox = -r; ox <= r; ox += 18) {
+          ctx.beginPath();
+          ctx.moveTo(ox, -r);
+          ctx.quadraticCurveTo(ox + 8, 0, ox, r);
+          ctx.stroke();
+        }
+        ctx.restore();
+      } else if (f.type === 'nanas') {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(0, 0, r - 2, 0, Math.PI * 2);
+        ctx.clip();
+        ctx.strokeStyle = 'rgba(180, 115, 0, 0.35)';
+        ctx.lineWidth = 1.5;
+        for (let i = -r; i <= r; i += 12) {
+          ctx.beginPath(); ctx.moveTo(i - r, -r); ctx.lineTo(i + r, r); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(i + r, -r); ctx.lineTo(i - r, r); ctx.stroke();
+        }
+        ctx.restore();
+        // Leaf crown
+        ctx.fillStyle = '#2d9e48';
+        ctx.beginPath();
+        ctx.moveTo(-10, -r + 4); ctx.lineTo(0, -r - 12); ctx.lineTo(10, -r + 4);
+        ctx.closePath(); ctx.fill();
+      } else if (f.type === 'manggis') {
+        ctx.fillStyle = '#38a146';
+        ctx.beginPath();
+        ctx.ellipse(0, -r + 4, 11, 5, 0, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (f.type === 'mangga') {
+        ctx.fillStyle = '#2d9e48';
+        ctx.beginPath();
+        ctx.ellipse(8, -r + 2, 10, 4.5, -0.4, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (f.type === 'salak') {
+        ctx.strokeStyle = 'rgba(65, 25, 5, 0.3)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(-8, -6, 6, 0, Math.PI);
+        ctx.arc(8, -6, 6, 0, Math.PI);
+        ctx.arc(0, 6, 6, 0, Math.PI);
+        ctx.stroke();
+      } else if (f.type === 'durian') {
+        // Golden King Crown!
+        ctx.fillStyle = '#ffd026';
+        ctx.strokeStyle = '#9e7400';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(-16, -r + 5);
+        ctx.lineTo(-18, -r - 12);
+        ctx.lineTo(-6, -r - 4);
+        ctx.lineTo(0, -r - 16);
+        ctx.lineTo(6, -r - 4);
+        ctx.lineTo(18, -r - 12);
+        ctx.lineTo(16, -r + 5);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      // Gloss highlight
+      ctx.fillStyle = 'rgba(255,255,255,0.28)';
+      ctx.beginPath();
+      ctx.ellipse(-r * 0.32, -r * 0.32, r * 0.24, r * 0.14, -0.6, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Cute kawaii face
+      const eyeOff = Math.max(4, r * 0.28);
+      const eyeR = Math.max(2, r * 0.09);
+      ctx.fillStyle = '#1b2630';
+      ctx.beginPath();
+      ctx.arc(-eyeOff, -r * 0.04, eyeR, 0, Math.PI * 2);
+      ctx.arc(eyeOff, -r * 0.04, eyeR, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Eye shine
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(-eyeOff + eyeR * 0.35, -r * 0.04 - eyeR * 0.35, eyeR * 0.38, 0, Math.PI * 2);
+      ctx.arc(eyeOff + eyeR * 0.35, -r * 0.04 - eyeR * 0.35, eyeR * 0.38, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Cheeks
+      ctx.fillStyle = f.cheek;
+      ctx.globalAlpha = 0.55;
+      ctx.beginPath();
+      ctx.ellipse(-eyeOff - eyeR * 1.1, r * 0.12, eyeR * 1.2, eyeR * 0.7, 0, 0, Math.PI * 2);
+      ctx.ellipse(eyeOff + eyeR * 1.1, r * 0.12, eyeR * 1.2, eyeR * 0.7, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+
+      // Smile
+      ctx.strokeStyle = '#1b2630';
+      ctx.lineWidth = Math.max(1.5, r * 0.06);
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.arc(0, r * 0.08, Math.max(3, r * 0.14), 0.15 * Math.PI, 0.85 * Math.PI);
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    function stepPhysics() {
+      const subSteps = 6;
+      const dt = 1 / subSteps;
+      const grav = 0.38;
+
+      for (let s = 0; s < subSteps; s++) {
+        for (const b of balls) {
+          b.vy += grav * dt;
+          b.x += b.vx * dt;
+          b.y += b.vy * dt;
+          b.rot += b.vrot * dt;
+          b.vx *= 0.997;
+          b.vrot *= 0.99;
+
+          // Floor & walls
+          if (b.x - b.r < BOX_L) {
+            b.x = BOX_L + b.r;
+            b.vx = Math.abs(b.vx) * 0.35;
+          }
+          if (b.x + b.r > BOX_R) {
+            b.x = BOX_R - b.r;
+            b.vx = -Math.abs(b.vx) * 0.35;
+          }
+          if (b.y + b.r > BOX_B) {
+            b.y = BOX_B - b.r;
+            b.vy = -Math.abs(b.vy) * 0.22;
+            b.vx *= 0.94;
+            b.vrot = b.vx / b.r;
+          }
+        }
+
+        // Pairwise collisions & merges
+        const toRemove = new Set();
+        const toAdd = [];
+
+        for (let i = 0; i < balls.length; i++) {
+          const a = balls[i];
+          if (toRemove.has(a.id)) continue;
+          for (let j = i + 1; j < balls.length; j++) {
+            const b = balls[j];
+            if (toRemove.has(b.id)) continue;
+            const dx = b.x - a.x;
+            const dy = b.y - a.y;
+            const minD = a.r + b.r;
+            const distSq = dx * dx + dy * dy;
+            if (distSq < minD * minD) {
+              // Same tier merge!
+              if (a.tier === b.tier) {
+                toRemove.add(a.id);
+                toRemove.add(b.id);
+                const mx = (a.x + b.x) / 2;
+                const my = (a.y + b.y) / 2;
+                comboCount = comboTimer > 0 ? comboCount + 1 : 1;
+                comboTimer = 45;
+                if (a.tier < FRUITS.length - 1) {
+                  const nt = a.tier + 1;
+                  const pts = FRUITS[nt].pts * (comboCount > 1 ? comboCount : 1);
+                  score += pts;
+                  toAdd.push({
+                    id: nextId++,
+                    tier: nt,
+                    x: Math.max(BOX_L + FRUITS[nt].r, Math.min(BOX_R - FRUITS[nt].r, mx)),
+                    y: Math.min(BOX_B - FRUITS[nt].r, my),
+                    vx: (a.vx + b.vx) * 0.3,
+                    vy: -1.6,
+                    r: FRUITS[nt].r,
+                    rot: 0,
+                    vrot: 0,
+                    scale: 1.25,
+                    age: 15,
+                  });
+                  particles.burst(mx, my, [FRUITS[nt].fill, '#ffb92e', '#ffffff'], 14, 4);
+                  floatTexts.add(mx, my - 10, comboCount > 1 ? `+${pts} (${comboCount}x!)` : `+${pts}`, '#ffe566');
+                  AyoEngine.sfx.merge(nt);
+                } else {
+                  // Dual Durian Raja Mega Burst!
+                  const pts = 600;
+                  score += pts;
+                  particles.burst(mx, my, ['#ffd026', '#ff595e', '#18a999', '#ffffff'], 26, 6);
+                  floatTexts.add(mx, my - 12, `DURIAN RAJA +${pts}!`, '#ffd026');
+                  AyoEngine.sfx.win();
+                }
+                updateHUD();
+                break;
+              }
+
+              // Elastic circle separation
+              const dist = Math.sqrt(distSq) || 0.001;
+              const nx = dx / dist;
+              const ny = dy / dist;
+              const overlap = (minD - dist) * 0.52;
+              const totalMass = a.r * a.r + b.r * b.r;
+              const wa = (b.r * b.r) / totalMass;
+              const wb = (a.r * a.r) / totalMass;
+              a.x -= nx * overlap * wa * 2;
+              a.y -= ny * overlap * wa * 2;
+              b.x += nx * overlap * wb * 2;
+              b.y += ny * overlap * wb * 2;
+
+              const rvx = b.vx - a.vx;
+              const rvy = b.vy - a.vy;
+              const velAlongNormal = rvx * nx + rvy * ny;
+              if (velAlongNormal < 0) {
+                const restitution = 0.2;
+                const imp = -(1 + restitution) * velAlongNormal;
+                a.vx -= imp * nx * wa;
+                a.vy -= imp * ny * wa;
+                b.vx += imp * nx * wb;
+                b.vy += imp * ny * wb;
+                // Gentle tangent spin
+                const tx = -ny, ty = nx;
+                const tvel = rvx * tx + rvy * ty;
+                a.vrot += tvel * 0.004;
+                b.vrot -= tvel * 0.004;
+              }
+            }
+          }
+        }
+
+        if (toRemove.size > 0) {
+          balls = balls.filter(b => !toRemove.has(b.id)).concat(toAdd);
+        }
+      }
+
+      // Update animations & check danger overflow
+      let overflowing = false;
+      for (const b of balls) {
+        b.age++;
+        b.scale += (1 - b.scale) * 0.2;
+        if (b.age > 55 && b.y - b.r < DANGER_Y) {
+          overflowing = true;
+        }
+      }
+
+      if (overflowing) {
+        dangerTimer++;
+        if (dangerTimer > 125) {
+          triggerGameOver();
+        }
+      } else {
+        dangerTimer = Math.max(0, dangerTimer - 3);
+      }
+    }
+
+    function triggerGameOver() {
+      gameOver = true;
+      AyoEngine.sfx.lose();
+      const stars = score >= 2000 ? 3 : score >= 900 ? 2 : score >= 250 ? 1 : 0;
+      AyoEngine.setBest('gabung-buah', score, stars);
+      container.querySelector('#gbFinalScore').textContent = score;
+      container.querySelector('#gbFinalStars').textContent = '★'.repeat(stars) + '☆'.repeat(3 - stars);
+      container.querySelector('#gbOverlay').classList.remove('hidden');
+      updateHUD();
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+
+      // Warm sunny orchard backdrop
+      const grad = ctx.createLinearGradient(0, 0, 0, H);
+      grad.addColorStop(0, '#fffaf0');
+      grad.addColorStop(1, '#f7e7c8');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Woven Bamboo Basket Frame
+      ctx.fillStyle = '#fffdf7';
+      ctx.beginPath();
+      ctx.roundRect(BOX_L, BOX_T, BOX_R - BOX_L, BOX_B - BOX_T, [0, 0, 20, 20]);
+      ctx.fill();
+
+      // Danger line
+      ctx.save();
+      ctx.setLineDash([7, 6]);
+      ctx.strokeStyle = dangerTimer > 0 ? `rgba(214, 58, 43, ${0.5 + 0.5 * Math.sin(dangerTimer * 0.3)})` : 'rgba(214, 58, 43, 0.35)';
+      ctx.lineWidth = dangerTimer > 0 ? 3 : 2;
+      ctx.beginPath();
+      ctx.moveTo(BOX_L + 4, DANGER_Y);
+      ctx.lineTo(BOX_R - 4, DANGER_Y);
+      ctx.stroke();
+      ctx.restore();
+
+      if (dangerTimer > 15) {
+        ctx.fillStyle = '#d63a2b';
+        ctx.font = '800 11px ui-rounded, system-ui, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText('⚠️ Hampir Penuh!', BOX_R - 8, DANGER_Y - 6);
+      }
+
+      // Aim drop guide & held fruit
+      if (!gameOver && cooldown <= 0) {
+        const f = FRUITS[currentTier];
+        const cx = Math.max(BOX_L + f.r + 2, Math.min(BOX_R - f.r - 2, aimX));
+        ctx.save();
+        ctx.setLineDash([4, 5]);
+        ctx.strokeStyle = 'rgba(12, 68, 64, 0.25)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(cx, 56);
+        ctx.lineTo(cx, BOX_B);
+        ctx.stroke();
+        ctx.restore();
+        drawFruit(cx, 52, currentTier, 0, 1);
+      }
+
+      // Draw all fruits
+      for (const b of balls) {
+        drawFruit(b.x, b.y, b.tier, b.rot, b.scale);
+      }
+
+      // Basket front rim walls
+      ctx.strokeStyle = '#a86b32';
+      ctx.lineWidth = 7;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(BOX_L, BOX_T);
+      ctx.lineTo(BOX_L, BOX_B - 14);
+      ctx.quadraticCurveTo(BOX_L, BOX_B, BOX_L + 14, BOX_B);
+      ctx.lineTo(BOX_R - 14, BOX_B);
+      ctx.quadraticCurveTo(BOX_R, BOX_B, BOX_R, BOX_B - 14);
+      ctx.lineTo(BOX_R, BOX_T);
+      ctx.stroke();
+
+      particles.updateAndDraw(ctx);
+      floatTexts.updateAndDraw(ctx);
+    }
+
+    function loop() {
+      if (destroyed) return;
+      if (cooldown > 0) cooldown--;
+      if (comboTimer > 0) comboTimer--;
+      if (!gameOver) stepPhysics();
+      draw();
+      rafId = requestAnimationFrame(loop);
+    }
+
+    function pointerToX(e) {
+      const rect = canvas.getBoundingClientRect();
+      return ((e.clientX - rect.left) / rect.width) * W;
+    }
+
+    canvas.addEventListener('pointermove', (e) => {
+      aimX = pointerToX(e);
+    });
+    canvas.addEventListener('pointerdown', (e) => {
+      aimX = pointerToX(e);
+      dropFruit();
+    });
+
+    const onKey = (e) => {
+      if (e.key === 'ArrowLeft' || e.key === 'a') { aimX = Math.max(BOX_L + 20, aimX - 18); }
+      else if (e.key === 'ArrowRight' || e.key === 'd') { aimX = Math.min(BOX_R - 20, aimX + 18); }
+      else if (e.key === ' ' || e.key === 'ArrowDown' || e.key === 'Enter') { e.preventDefault(); dropFruit(); }
+    };
+    window.addEventListener('keydown', onKey);
+
+    container.querySelector('#gbRestart').addEventListener('click', resetGame);
+    container.querySelector('#gbPlayAgain').addEventListener('click', resetGame);
+
+    resetGame();
+    rafId = requestAnimationFrame(loop);
+
+    return () => {
+      destroyed = true;
+      cancelAnimationFrame(rafId);
+      window.removeEventListener('keydown', onKey);
+    };
+  }
+};
+(function(){
+  function paintStars(){
+    try{var ps=JSON.parse(localStorage.getItem('ayomain.stars')||'{}');var n=ps['gabung-buah']||0;
+    document.getElementById('topStars').textContent='★'.repeat(n)+'☆'.repeat(3-n);}catch(e){}
+  }
+  window.onAyoProgressUpdate=paintStars; paintStars();
+  window.AyoGames['gabung-buah'].mount(document.getElementById('mount'));
+})();
+</script>
+</body>
+</html>

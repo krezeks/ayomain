@@ -1,6 +1,6 @@
 # Portal Game Semua Umur — ayomain
 
-Portal game web berbahasa Indonesia untuk semua umur: **43 game ringan** dalam satu halaman, ditemani maskot rubah **Kiko**. Tanpa build step, tanpa framework — vanilla HTML/CSS/JavaScript murni, jalan langsung dari berkas statis.
+Portal game web berbahasa Indonesia untuk semua umur: **49 game ringan** dalam satu halaman, ditemani maskot rubah **Kiko**. Tanpa build step, tanpa framework — vanilla HTML/CSS/JavaScript murni, jalan langsung dari berkas statis.
 
 **Live:** https://ayomain.cloud
 
@@ -44,6 +44,12 @@ Portal game web berbahasa Indonesia untuk semua umur: **43 game ringan** dalam s
 | `durian.js` | Panen Durian |
 | `warungkopi.js` | Warung Kopi Kilat |
 | `arca.js` | ARCA • Penjaga Rimba |
+| `gabung-buah.js` | Gabung Buah Nusantara |
+| `congklak.js` | Congklak Nusantara |
+| `awas-angkot.js` | Awas Angkot! |
+| `jaga-kebun.js` | Jaga Kebun Kiko |
+| `tumpuk-candi.js` | Tumpuk Candi & Kue |
+| `tangram.js` | Tangram Nusantara |
 
 ## Cara Menjalankan
 

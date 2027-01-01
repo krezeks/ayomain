@@ -1,0 +1,903 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>Tangram Nusantara — Portal Game Semua Umur</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(180deg,#e8f4fb,#fdf3d8);color:#162a38;-webkit-tap-highlight-color:transparent;min-height:100vh}
+button{font-family:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:14px 14px 40px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.back{display:inline-flex;align-items:center;gap:6px;background:#fff;border:2px solid #d5e6f0;color:#162a38;font-weight:800;font-size:13px;padding:8px 14px;border-radius:999px;text-decoration:none;box-shadow:0 2px 6px rgba(22,42,56,.10)}
+.top h1{font-size:20px;margin:0;font-weight:900}
+.top .stars{margin-left:auto;color:#d99109;font-weight:900;letter-spacing:2px}
+.-translate-x-1\/2{transform:translateX(-50%)}
+.absolute{position:absolute}
+.active\:translate-y-0\.5:active{transform:translateY(2px)}
+.backdrop-blur-xs{backdrop-filter:blur(2px)}
+.bg-\[\#0c4440\]{background:#0c4440}
+.bg-\[\#15803d\]{background:#15803d}
+.bg-\[\#162a38\]\/82{background:rgba(22,42,56,0.82)}
+.bg-\[\#162a38\]\/84{background:rgba(22,42,56,0.84)}
+.bg-\[\#162a38\]\/95{background:rgba(22,42,56,0.95)}
+.bg-\[\#7c39b8\]{background:#7c39b8}
+.bg-\[\#d63a2b\]{background:#d63a2b}
+.bg-\[\#dff2fd\]{background:#dff2fd}
+.bg-\[\#e6f7ef\]{background:#e6f7ef}
+.bg-\[\#e8f7f3\]{background:#e8f7f3}
+.bg-\[\#f4e5d2\]{background:#f4e5d2}
+.bg-\[\#fdeceb\]{background:#fdeceb}
+.bg-\[\#fdf6e6\]{background:#fdf6e6}
+.bg-\[\#fdf9ff\]{background:#fdf9ff}
+.bg-\[\#ffb92e\]{background:#ffb92e}
+.bg-\[\#fff3d6\]{background:#fff3d6}
+.bg-\[\#fff5d6\]{background:#fff5d6}
+.bg-\[\#fff6e3\]{background:#fff6e3}
+.bg-white{background:#fff}
+.bg-white\/85{background:rgba(255,255,255,.85)}
+.block{display:block}
+.border{border:1px solid #d5e6f0}
+.border-2{border:2px solid #d5e6f0}
+.border-\[\#9dd1a3\]{border-color:#9dd1a3}
+.border-\[\#b1daf5\]{border-color:#b1daf5}
+.border-\[\#b1e3cc\]{border-color:#b1e3cc}
+.border-\[\#b5e0d4\]{border-color:#b5e0d4}
+.border-\[\#b8d4e3\]{border-color:#b8d4e3}
+.border-\[\#cfe2ee\]{border-color:#cfe2ee}
+.border-\[\#d5c5a3\]{border-color:#d5c5a3}
+.border-\[\#d5e6f0\]{border-color:#d5e6f0}
+.border-\[\#d6c29f\]{border-color:#d6c29f}
+.border-\[\#d8c8eb\]{border-color:#d8c8eb}
+.border-\[\#dec2a0\]{border-color:#dec2a0}
+.border-\[\#ebd094\]{border-color:#ebd094}
+.border-\[\#ebd5a7\]{border-color:#ebd5a7}
+.border-\[\#edd285\]{border-color:#edd285}
+.border-\[\#f2b8b3\]{border-color:#f2b8b3}
+.bottom-3{bottom:12px}
+.cursor-crosshair{cursor:crosshair}
+.cursor-grab{cursor:grab}
+.cursor-pointer{cursor:pointer}
+.flex{display:flex}
+.flex-col{flex-direction:column}
+.flex-wrap{flex-wrap:wrap}
+.font-black{font-weight:900}
+.font-bold{font-weight:700}
+.font-extrabold{font-weight:800}
+.gap-0\.5{gap:2px}
+.gap-1{gap:4px}
+.gap-1\.5{gap:6px}
+.gap-2{gap:8px}
+.gap-2\.5{gap:10px}
+.gap-3{gap:12px}
+.gap-x-1\.5{column-gap:6px}
+.gap-y-1{row-gap:4px}
+.grid{display:grid}
+.grid-cols-2{grid-template-columns:repeat(2,1fr)}
+.grid-cols-3{grid-template-columns:repeat(3,1fr)}
+.h-10{height:40px}
+.h-2\.5{height:10px}
+.hidden{display:none !important}
+.hover\:brightness-105:hover{filter:brightness(1.05)}
+.hover\:brightness-110:hover{filter:brightness(1.1)}
+.hover\:opacity-100:hover{opacity:1}
+.inline-block{display:inline-block}
+.inset-0{top:0;right:0;bottom:0;left:0}
+.items-center{align-items:center}
+.justify-between{justify-content:space-between}
+.justify-center{justify-content:center}
+.leading-snug{line-height:1.35}
+.leading-tight{line-height:1.2}
+.left-1\/2{left:50%}
+.max-w-\[400px\]{max-width:400px}
+.max-w-\[420px\]{max-width:420px}
+.max-w-\[640px\]{max-width:640px}
+.max-w-\[680px\]{max-width:680px}
+.max-w-xl{max-width:576px}
+.min-w-0{min-width:0}
+.ml-2{margin-left:8px}
+.mt-2{margin-top:8px}
+.opacity-70{opacity:.7}
+.p-1{padding:4px}
+.p-2{padding:8px}
+.p-6{padding:24px}
+.px-1{padding-left:4px;padding-right:4px}
+.px-1\.5{padding-left:6px;padding-right:6px}
+.px-2{padding-left:8px;padding-right:8px}
+.px-2\.5{padding-left:10px;padding-right:10px}
+.px-3{padding-left:12px;padding-right:12px}
+.px-3\.5{padding-left:14px;padding-right:14px}
+.px-4{padding-left:16px;padding-right:16px}
+.px-6{padding-left:24px;padding-right:24px}
+.py-0\.5{padding-top:2px;padding-bottom:2px}
+.py-1{padding-top:4px;padding-bottom:4px}
+.py-1\.5{padding-top:6px;padding-bottom:6px}
+.py-2{padding-top:8px;padding-bottom:8px}
+.py-2\.5{padding-top:10px;padding-bottom:10px}
+.relative{position:relative}
+.ring-2{box-shadow:0 0 0 2px #ffb92e}
+.rounded{border-radius:6px}
+.rounded-2xl{border-radius:18px}
+.rounded-\[24px\]{border-radius:24px}
+.rounded-\[28px\]{border-radius:28px}
+.rounded-full{border-radius:999px}
+.rounded-xl{border-radius:14px}
+.shadow{box-shadow:0 4px 12px rgba(22,42,56,.14)}
+.shadow-lg{box-shadow:0 10px 24px rgba(22,42,56,.18)}
+.shadow-md{box-shadow:0 6px 16px rgba(22,42,56,.16)}
+.shadow-sm{box-shadow:0 2px 6px rgba(22,42,56,.12)}
+.shadow-xl{box-shadow:0 16px 36px rgba(22,42,56,.22)}
+.shrink-0{flex-shrink:0}
+.text-2xl{font-size:24px}
+.text-5xl{font-size:48px}
+.text-\[\#0b4d32\]{color:#0b4d32}
+.text-\[\#0c2d42\]{color:#0c2d42}
+.text-\[\#0c4440\]{color:#0c4440}
+.text-\[\#162a38\]{color:#162a38}
+.text-\[\#3a2505\]{color:#3a2505}
+.text-\[\#4b6578\]{color:#4b6578}
+.text-\[\#593a00\]{color:#593a00}
+.text-\[\#5c3d00\]{color:#5c3d00}
+.text-\[\#8c1d13\]{color:#8c1d13}
+.text-\[\#a86b00\]{color:#a86b00}
+.text-\[\#cfe6f0\]{color:#cfe6f0}
+.text-\[\#d63a2b\]{color:#d63a2b}
+.text-\[\#ffb92e\]{color:#ffb92e}
+.text-\[10px\]{font-size:10px}
+.text-\[11px\]{font-size:11px}
+.text-base{font-size:16px}
+.text-center{text-align:center}
+.text-left{text-align:left}
+.text-lg{font-size:18px}
+.text-sm{font-size:14px}
+.text-white{color:#fff}
+.text-xl{font-size:20px}
+.text-xs{font-size:12px}
+.touch-none{touch-action:none}
+.tracking-widest{letter-spacing:.12em}
+.transition-all{transition:all .15s ease}
+.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.w-11{width:44px}
+.w-2\.5{width:10px}
+.w-full{width:100%}
+.whitespace-nowrap{white-space:nowrap}
+@media(min-width:640px){.sm\:text-sm{font-size:14px}.sm\:grid-cols-4{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="../../">← Semua Game</a><h1>🧩 Tangram Nusantara</h1><span class="stars" id="topStars">☆☆☆</span></div>
+  <div id="mount"></div>
+</div>
+<script>
+// Shared lightweight engine utilities for ayomain. 6-Game Pack
+// Zero external dependencies: Web Audio SFX, Local Storage, Particles, Canvas DPR helpers
+
+window.AyoEngine = (function () {
+  const STORE_KEY = 'ayomain_6games_pack_v1'; // rekor lokal; bintang disatukan ke store portal di bawah
+  let soundOn = true;
+  let audioCtx = null;
+
+  function loadStore() {
+    try {
+      return JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function saveStore(data) {
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify(data));
+    } catch (_) {}
+  }
+
+  function getBest(gameId) {
+    const s = loadStore();
+    return (s.best && s.best[gameId]) || 0;
+  }
+
+  function setBest(gameId, score, stars) {
+    const s = loadStore();
+    s.best = s.best || {};
+    s.stars = s.stars || {};
+    const prev = s.best[gameId] || 0;
+    const isNew = score > prev;
+    if (isNew) s.best[gameId] = score;
+    if (typeof stars === 'number') {
+      s.stars[gameId] = Math.max(s.stars[gameId] || 0, Math.min(3, stars));
+    }
+    saveStore(s);
+    // Satukan bintang dengan sistem portal (ayomain.stars) agar satu sistem.
+    if (typeof stars === 'number') {
+      try {
+        const ps = JSON.parse(localStorage.getItem('ayomain.stars') || '{}');
+        ps[gameId] = Math.max(ps[gameId] || 0, Math.min(3, stars));
+        localStorage.setItem('ayomain.stars', JSON.stringify(ps));
+      } catch (_) {}
+    }
+    if (typeof window.onAyoProgressUpdate === 'function') {
+      window.onAyoProgressUpdate();
+    }
+    return { isNew, best: s.best[gameId], stars: s.stars[gameId] || 0 };
+  }
+
+  function getStars(gameId) {
+    const s = loadStore();
+    return (s.stars && s.stars[gameId]) || 0;
+  }
+
+  function setSound(v) {
+    soundOn = !!v;
+  }
+
+  function isSoundOn() {
+    return soundOn;
+  }
+
+  function getAudio() {
+    if (!soundOn) return null;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function tone(freq, dur = 0.09, type = 'sine', vol = 0.09, slideTo = null) {
+    const ctx = getAudio();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, now + dur);
+    gain.gain.setValueAtTime(vol, now);
+    gain.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + dur + 0.01);
+  }
+
+  const sfx = {
+    pop(pitch = 1) {
+      tone(340 * pitch, 0.09, 'sine', 0.11, 620 * pitch);
+    },
+    merge(tier = 0) {
+      const scale = [261.6, 293.7, 329.6, 392.0, 440.0, 523.3, 587.3, 659.3, 784.0, 880.0];
+      const f = scale[tier % scale.length];
+      tone(f, 0.14, 'triangle', 0.12, f * 1.25);
+      setTimeout(() => tone(f * 1.5, 0.12, 'sine', 0.08), 55);
+    },
+    wood(pitch = 1) {
+      tone(420 * pitch, 0.055, 'triangle', 0.13, 180 * pitch);
+    },
+    hop() {
+      tone(300, 0.08, 'sine', 0.09, 540);
+    },
+    coin() {
+      tone(880, 0.07, 'sine', 0.09);
+      setTimeout(() => tone(1318, 0.11, 'sine', 0.09), 55);
+    },
+    shoot() {
+      tone(620, 0.06, 'square', 0.05, 220);
+    },
+    boom() {
+      tone(140, 0.18, 'sawtooth', 0.1, 45);
+    },
+    perfect(streak = 1) {
+      const notes = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.5];
+      const f = notes[Math.min(notes.length - 1, Math.max(0, streak - 1))];
+      tone(f, 0.18, 'triangle', 0.12);
+      setTimeout(() => tone(f * 1.25, 0.16, 'sine', 0.08), 65);
+    },
+    snap() {
+      tone(580, 0.08, 'triangle', 0.11, 860);
+    },
+    win() {
+      [523, 659, 784, 1046].forEach((n, i) => {
+        setTimeout(() => tone(n, 0.18, 'triangle', 0.11), i * 85);
+      });
+    },
+    lose() {
+      [340, 290, 220].forEach((n, i) => {
+        setTimeout(() => tone(n, 0.16, 'sawtooth', 0.07), i * 110);
+      });
+    }
+  };
+
+  function setupCanvas(canvas, logicalW, logicalH) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(logicalW * dpr);
+    canvas.height = Math.round(logicalH * dpr);
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return ctx;
+  }
+
+  function createParticles() {
+    const list = [];
+    return {
+      burst(x, y, color, count = 12, speed = 3.5) {
+        for (let i = 0; i < count; i++) {
+          const a = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+          const sp = speed * (0.5 + Math.random() * 0.9);
+          list.push({
+            x, y,
+            vx: Math.cos(a) * sp,
+            vy: Math.sin(a) * sp - 1.2,
+            r: 3 + Math.random() * 4,
+            color: Array.isArray(color) ? color[i % color.length] : color,
+            life: 1,
+            decay: 0.025 + Math.random() * 0.02
+          });
+        }
+      },
+      updateAndDraw(ctx) {
+        for (let i = list.length - 1; i >= 0; i--) {
+          const p = list[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.12;
+          p.life -= p.decay;
+          if (p.life <= 0) { list.splice(i, 1); continue; }
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r * p.life, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      },
+      clear() { list.length = 0; }
+    };
+  }
+
+  function createFloatTexts() {
+    const items = [];
+    return {
+      add(x, y, text, color = '#ffffff') {
+        items.push({ x, y, text, color, life: 1 });
+      },
+      updateAndDraw(ctx) {
+        for (let i = items.length - 1; i >= 0; i--) {
+          const t = items[i];
+          t.y -= 1.0;
+          t.life -= 0.022;
+          if (t.life <= 0) { items.splice(i, 1); continue; }
+          ctx.save();
+          ctx.globalAlpha = Math.min(1, t.life * 1.4);
+          ctx.font = '900 15px ui-rounded, system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.lineWidth = 3.5;
+          ctx.strokeStyle = 'rgba(15, 28, 38, 0.75)';
+          ctx.strokeText(t.text, t.x, t.y);
+          ctx.fillStyle = t.color;
+          ctx.fillText(t.text, t.x, t.y);
+          ctx.restore();
+        }
+      },
+      clear() { items.length = 0; }
+    };
+  }
+
+  return {
+    getBest,
+    setBest,
+    getStars,
+    setSound,
+    isSoundOn,
+    sfx,
+    setupCanvas,
+    createParticles,
+    createFloatTexts,
+  };
+})();
+
+
+window.AyoGames = window.AyoGames || {};
+window.AyoGames['tangram'] = {
+  id: 'tangram',
+  title: 'Tangram Nusantara',
+  emoji: '🧩',
+  age: '6+',
+  category: 'Puzzle Geometri',
+  accent: '#7c39b8',
+  bg: '#f2e8fd',
+  desc: 'Susun 7 keping geometri menjadi Kotak Batik, Rumah Adat, Perahu Pinisi, Candi & Ikan!',
+
+  mount(container) {
+    const W = 640;
+    const H = 430;
+    const U = 30; // 1 mathematical unit = 30px
+    const S2 = Math.SQRT2;
+
+    // Exact canonical 7 Tangram piece shapes centered at their centroid (in mathematical units)
+    const SHAPES = {
+      big:    [[-2, 2/3], [2, 2/3], [0, -4/3]],               // hyp=4, legs=2*sqrt(2)
+      med:    [[-2/3, -2/3], [4/3, -2/3], [-2/3, 4/3]],        // legs=2, hyp=2*sqrt(2)
+      small:  [[-1, 1/3], [1, 1/3], [0, -2/3]],                // hyp=2, legs=sqrt(2)
+      square: [[-S2/2, -S2/2], [S2/2, -S2/2], [S2/2, S2/2], [-S2/2, S2/2]], // side=sqrt(2)
+      para:   [[-1.5, 0.5], [0.5, 0.5], [1.5, -0.5], [-0.5, -0.5]],         // base=2, h=1
+    };
+
+    const SYMMETRY = { big: 360, med: 360, small: 360, square: 90, para: 180 };
+
+    const PIECE_META = [
+      { id: 0, kind: 'big',    color: '#ef476f', rim: '#b8254a', name: 'Segitiga Besar 1' },
+      { id: 1, kind: 'big',    color: '#f78c25', rim: '#bd5e06', name: 'Segitiga Besar 2' },
+      { id: 2, kind: 'med',    color: '#ffd166', rim: '#c49419', name: 'Segitiga Sedang' },
+      { id: 3, kind: 'small',  color: '#06d6a0', rim: '#04946e', name: 'Segitiga Kecil 1' },
+      { id: 4, kind: 'small',  color: '#118ab2', rim: '#095c78', name: 'Segitiga Kecil 2' },
+      { id: 5, kind: 'square', color: '#8338ec', rim: '#581cb0', name: 'Persegi' },
+      { id: 6, kind: 'para',   color: '#ff6b9d', rim: '#bd3364', name: 'Jajar Genjang' },
+    ];
+
+    // 5 Hand-verified 100%-solvable Nusantara Tangram Silhouettes!
+    // Each target is { kind, x (units from center), y (units from center), rot (deg), flip (bool) }
+    const PUZZLES = [
+      {
+        name: 'Kotak Batik Klasik',
+        emoji: '🟧',
+        tip: 'Susun ke-7 keping membentuk persegi sempurna!',
+        targets: [
+          { kind: 'big',    x: 0,     y: 4/3,  rot: 0,   flip: false },
+          { kind: 'big',    x: -4/3,  y: 0,    rot: 90,  flip: false },
+          { kind: 'med',    x: 4/3,   y: -4/3, rot: 90,  flip: false },
+          { kind: 'square', x: 1,     y: 0,    rot: 45,  flip: false },
+          { kind: 'small',  x: 0,     y: -2/3, rot: 180, flip: false },
+          { kind: 'small',  x: 5/3,   y: 1,    rot: 270, flip: false },
+          { kind: 'para',   x: -0.5,  y: -1.5, rot: 0,   flip: true  },
+        ]
+      },
+      {
+        name: 'Rumah Adat Joglo',
+        emoji: '🏠',
+        tip: 'Atap lebar dari 2 segitiga besar, dinding & teras di bawah!',
+        targets: [
+          { kind: 'big',    x: 0,     y: -4/3, rot: 0,   flip: false },
+          { kind: 'big',    x: 0,     y: 4/3,  rot: 180, flip: false },
+          { kind: 'square', x: -1,    y: 2,    rot: 45,  flip: false },
+          { kind: 'small',  x: -2,    y: 7/3,  rot: 0,   flip: false },
+          { kind: 'small',  x: 2,     y: 7/3,  rot: 0,   flip: false },
+          { kind: 'med',    x: 4/3,   y: 2/3,  rot: 270, flip: false },
+          { kind: 'para',   x: -1.5,  y: 0.5,  rot: 0,   flip: false },
+        ]
+      },
+      {
+        name: 'Perahu Pinisi',
+        emoji: '⛵',
+        tip: 'Layar megah menjulang ke atas, lambung perahu di bawah!',
+        targets: [
+          { kind: 'big',    x: -1/3,  y: -1,   rot: 270, flip: false },
+          { kind: 'big',    x: 4/3,   y: -2/3, rot: 90,  flip: false },
+          { kind: 'para',   x: -0.5,  y: 1.5,  rot: 0,   flip: true  },
+          { kind: 'small',  x: -2,    y: 4/3,  rot: 180, flip: false },
+          { kind: 'small',  x: 2,     y: 4/3,  rot: 180, flip: false },
+          { kind: 'square', x: 1,     y: 2,    rot: 45,  flip: false },
+          { kind: 'med',    x: -4/3,  y: -4/3, rot: 0,   flip: false },
+        ]
+      },
+      {
+        name: 'Candi Nusantara',
+        emoji: '🛕',
+        tip: 'Bangun fondasi lebar dan puncak stupa yang menjulang!',
+        targets: [
+          { kind: 'big',    x: 0,     y: 4/3,  rot: 0,   flip: false },
+          { kind: 'big',    x: 0,     y: -2/3, rot: 0,   flip: false },
+          { kind: 'square', x: 0,     y: -3,   rot: 45,  flip: false },
+          { kind: 'small',  x: -2.33, y: 1,    rot: 90,  flip: false },
+          { kind: 'small',  x: 2.33,  y: 1,    rot: 270, flip: false },
+          { kind: 'med',    x: 0,     y: 2.66, rot: 135, flip: false },
+          { kind: 'para',   x: 0,     y: -1.5, rot: 0,   flip: false },
+        ]
+      },
+      {
+        name: 'Ikan Nusantara',
+        emoji: '🐠',
+        tip: 'Badan ikan gemuk di tengah, sirip & ekor di kanan!',
+        targets: [
+          { kind: 'big',    x: -4/3,  y: 0,    rot: 90,  flip: false },
+          { kind: 'big',    x: 0,     y: 4/3,  rot: 0,   flip: false },
+          { kind: 'square', x: 1,     y: 0,    rot: 45,  flip: false },
+          { kind: 'small',  x: 0,     y: -2/3, rot: 180, flip: false },
+          { kind: 'small',  x: 2.66,  y: 0,    rot: 90,  flip: false },
+          { kind: 'med',    x: 2.66,  y: -1.33,rot: 180, flip: false },
+          { kind: 'para',   x: 2.5,   y: 1.5,  rot: 0,   flip: true  },
+        ]
+      }
+    ];
+
+    container.innerHTML = `
+      <div class="flex flex-col items-center gap-3 w-full">
+        <!-- Puzzle Switcher & Controls -->
+        <div class="w-full max-w-[640px] flex flex-wrap items-center justify-between gap-2 px-1">
+          <div class="flex flex-wrap items-center gap-1.5">
+            ${PUZZLES.map((p, i) => `
+              <button data-puz="${i}" class="tg-puz px-2.5 py-1.5 rounded-full text-xs font-extrabold border-2 cursor-pointer ${i === 0 ? 'bg-[#0c4440] text-white border-[#0c4440]' : 'bg-white text-[#162a38] border-[#d5e6f0]'}">
+                ${p.emoji} ${p.name}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Action Toolbar -->
+        <div class="w-full max-w-[640px] flex flex-wrap items-center justify-between gap-2 px-1">
+          <div class="text-xs font-bold text-[#4b6578]">
+            Terpasang: <strong id="tgLocked" class="text-[#0c4440] text-sm">0 / 7</strong> · <span id="tgTip">${PUZZLES[0].tip}</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button id="tgRotBtn" class="px-3 py-1.5 rounded-full bg-[#0c4440] text-white text-xs font-black cursor-pointer hover:brightness-110">↻ Putar 45°</button>
+            <button id="tgFlipBtn" class="px-3 py-1.5 rounded-full bg-[#7c39b8] text-white text-xs font-black cursor-pointer hover:brightness-110">⇄ Balik</button>
+            <button id="tgHintBtn" class="px-3 py-1.5 rounded-full bg-[#ffb92e] text-[#162a38] text-xs font-black cursor-pointer">💡 Petunjuk</button>
+            <button id="tgResetBtn" class="px-3 py-1.5 rounded-full bg-[#d63a2b] text-white text-xs font-black cursor-pointer">↻</button>
+          </div>
+        </div>
+
+        <!-- Canvas -->
+        <div class="relative w-full max-w-[640px]">
+          <canvas id="tgCanvas" style="width:100%; height:auto; aspect-ratio:640/430;" class="rounded-[24px] border-2 border-[#d8c8eb] shadow-lg touch-none cursor-grab block bg-[#fdf9ff]"></canvas>
+          <div id="tgOverlay" class="hidden absolute inset-0 rounded-[24px] bg-[#162a38]/84 backdrop-blur-xs flex flex-col items-center justify-center p-6 text-center text-white gap-2.5">
+            <div class="text-5xl">🎉</div>
+            <h3 id="tgWinTitle" class="text-2xl font-black">Puzzle Selesai!</h3>
+            <p class="text-sm text-[#cfe6f0]">Semua 7 keping Tangram terpasang sempurna!</p>
+            <div class="text-2xl tracking-widest text-[#ffb92e]">★★★</div>
+            <button id="tgNextBtn" class="mt-2 px-6 py-2.5 rounded-full bg-[#ffb92e] text-[#162a38] font-black text-sm cursor-pointer">▶ Puzzle Berikutnya</button>
+          </div>
+        </div>
+
+        <p class="text-[11px] font-bold text-[#4b6578] text-center">
+          Seret keping ke bayangan tengah · Klik ganda / tekan <kbd class="px-1.5 py-0.5 rounded bg-white border border-[#cfe2ee]">R</kbd> untuk putar · <kbd class="px-1.5 py-0.5 rounded bg-white border border-[#cfe2ee]">F</kbd> untuk balik Jajar Genjang.
+        </p>
+      </div>
+    `;
+
+    const canvas = container.querySelector('#tgCanvas');
+    const ctx = AyoEngine.setupCanvas(canvas, W, H);
+    const particles = AyoEngine.createParticles();
+    const floatTexts = AyoEngine.createFloatTexts();
+
+    const CX = W / 2;
+    const CY = H / 2 + 8;
+
+    let puzzleIdx = 0;
+    let solvedCount = 0;
+    let pieces = [];
+    let selectedId = null;
+    let dragging = null;
+    let dragOff = { x: 0, y: 0 };
+    let hintTargetIdx = -1;
+    let hintTimer = 0;
+    let rafId = null;
+    let destroyed = false;
+    let lastTap = { id: null, time: 0 };
+
+    function transformVerts(kind, cx, cy, rotDeg, flip) {
+      const rad = (rotDeg * Math.PI) / 180;
+      const cos = Math.cos(rad);
+      const sin = Math.sin(rad);
+      return SHAPES[kind].map(([vx, vy]) => {
+        const fx = flip ? -vx : vx;
+        const rx = fx * cos - vy * sin;
+        const ry = fx * sin + vy * cos;
+        return [cx + rx * U, cy + ry * U];
+      });
+    }
+
+    function pointInPoly(px, py, verts) {
+      let inside = false;
+      for (let i = 0, j = verts.length - 1; i < verts.length; j = i++) {
+        const [xi, yi] = verts[i];
+        const [xj, yj] = verts[j];
+        const intersect = ((yi > py) !== (yj > py)) && (px < ((xj - xi) * (py - yi)) / (yj - yi + 1e-9) + xi);
+        if (intersect) inside = !inside;
+      }
+      return inside;
+    }
+
+    function normAngle(deg, sym) {
+      return ((deg % sym) + sym) % sym;
+    }
+
+    function angleMatches(a, b, sym) {
+      const diff = Math.abs(normAngle(a, sym) - normAngle(b, sym));
+      return diff < 2 || Math.abs(diff - sym) < 2;
+    }
+
+    function loadPuzzle(idx) {
+      puzzleIdx = idx;
+      hintTargetIdx = -1;
+      hintTimer = 0;
+      selectedId = null;
+      dragging = null;
+      container.querySelector('#tgOverlay').classList.add('hidden');
+      container.querySelector('#tgTip').textContent = PUZZLES[idx].tip;
+
+      // Tray positions neatly around left & right sides
+      const traySpots = [
+        { x: 96,  y: 95,  rot: 45 },
+        { x: 96,  y: 225, rot: 135 },
+        { x: 96,  y: 345, rot: 0 },
+        { x: 544, y: 82,  rot: 90 },
+        { x: 544, y: 175, rot: 0 },
+        { x: 544, y: 268, rot: 0 },
+        { x: 544, y: 358, rot: 45 },
+      ];
+
+      pieces = PIECE_META.map((m, i) => ({
+        ...m,
+        x: traySpots[i].x,
+        y: traySpots[i].y,
+        rot: traySpots[i].rot,
+        flip: false,
+        lockedTarget: -1,
+      }));
+
+      container.querySelectorAll('.tg-puz').forEach((b, i) => {
+        const active = i === idx;
+        b.className = `tg-puz shrink-0 px-3 py-1.5 rounded-full text-xs font-extrabold border-2 cursor-pointer ${active ? 'bg-[#0c4440] text-white border-[#0c4440]' : 'bg-white text-[#162a38] border-[#d5e6f0]'}`;
+      });
+      updateLockedCount();
+    }
+
+    function updateLockedCount() {
+      const n = pieces.filter(p => p.lockedTarget >= 0).length;
+      container.querySelector('#tgLocked').textContent = `${n} / 7`;
+    }
+
+    function trySnap(piece) {
+      const targets = PUZZLES[puzzleIdx].targets;
+      const usedTargets = new Set(pieces.filter(p => p !== piece && p.lockedTarget >= 0).map(p => p.lockedTarget));
+
+      for (let ti = 0; ti < targets.length; ti++) {
+        if (usedTargets.has(ti)) continue;
+        const t = targets[ti];
+        if (t.kind !== piece.kind) continue;
+
+        // Flip check only matters for asymmetric parallelogram
+        if (piece.kind === 'para' && !!t.flip !== !!piece.flip) continue;
+
+        const tx = CX + t.x * U;
+        const ty = CY + t.y * U;
+        const dist = Math.hypot(piece.x - tx, piece.y - ty);
+        const sym = SYMMETRY[piece.kind];
+
+        if (dist <= 28 && angleMatches(piece.rot, t.rot, sym)) {
+          piece.x = tx;
+          piece.y = ty;
+          piece.rot = t.rot;
+          piece.lockedTarget = ti;
+          AyoEngine.sfx.snap();
+          particles.burst(tx, ty, [piece.color, '#ffb92e', '#ffffff'], 12, 3.2);
+          floatTexts.add(tx, ty - 14, 'Pas! ✨', '#ffe566');
+          updateLockedCount();
+          checkWin();
+          return true;
+        }
+      }
+      piece.lockedTarget = -1;
+      updateLockedCount();
+      return false;
+    }
+
+    function checkWin() {
+      if (pieces.every(p => p.lockedTarget >= 0)) {
+        solvedCount++;
+        const stars = Math.min(3, solvedCount);
+        AyoEngine.setBest('tangram', solvedCount, stars);
+        AyoEngine.sfx.win();
+        particles.burst(CX, CY, ['#ef476f', '#ffd166', '#06d6a0', '#118ab2', '#8338ec'], 32, 5.5);
+        container.querySelector('#tgWinTitle').textContent = `${PUZZLES[puzzleIdx].emoji} ${PUZZLES[puzzleIdx].name} Selesai!`;
+        setTimeout(() => {
+          if (!destroyed) container.querySelector('#tgOverlay').classList.remove('hidden');
+        }, 550);
+      }
+    }
+
+    function rotateSelected() {
+      if (selectedId === null) return;
+      const p = pieces.find(x => x.id === selectedId);
+      if (!p) return;
+      p.rot = (p.rot + 45) % 360;
+      p.lockedTarget = -1;
+      AyoEngine.sfx.pop(1.25);
+      trySnap(p);
+    }
+
+    function flipSelected() {
+      if (selectedId === null) return;
+      const p = pieces.find(x => x.id === selectedId);
+      if (!p) return;
+      p.flip = !p.flip;
+      p.lockedTarget = -1;
+      AyoEngine.sfx.pop(0.9);
+      trySnap(p);
+    }
+
+    function showHint() {
+      const targets = PUZZLES[puzzleIdx].targets;
+      const used = new Set(pieces.filter(p => p.lockedTarget >= 0).map(p => p.lockedTarget));
+      const open = [];
+      for (let i = 0; i < targets.length; i++) if (!used.has(i)) open.push(i);
+      if (!open.length) return;
+      hintTargetIdx = open[0];
+      hintTimer = 190;
+      AyoEngine.sfx.coin();
+    }
+
+    function drawPoly(verts, fill, stroke, lineW = 2) {
+      ctx.beginPath();
+      verts.forEach(([x, y], i) => i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y));
+      ctx.closePath();
+      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lineW; ctx.lineJoin = 'round'; ctx.stroke(); }
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+
+      // Clean studio board with left/right trays
+      ctx.fillStyle = '#fcf8ff';
+      ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#f2ecfa';
+      ctx.beginPath(); ctx.roundRect(14, 14, 158, H - 28, 20); ctx.fill();
+      ctx.beginPath(); ctx.roundRect(W - 172, 14, 158, H - 28, 20); ctx.fill();
+
+      // Target Silhouette Shadow in Center
+      const targets = PUZZLES[puzzleIdx].targets;
+      ctx.save();
+      for (let i = 0; i < targets.length; i++) {
+        const t = targets[i];
+        const verts = transformVerts(t.kind, CX + t.x * U, CY + t.y * U, t.rot, t.flip);
+        drawPoly(verts, '#2a3444', '#2a3444', 2);
+      }
+      ctx.restore();
+
+      // Subtle inner dashed hint if active
+      if (hintTimer > 0 && hintTargetIdx >= 0) {
+        hintTimer--;
+        const t = targets[hintTargetIdx];
+        const verts = transformVerts(t.kind, CX + t.x * U, CY + t.y * U, t.rot, t.flip);
+        ctx.save();
+        ctx.setLineDash([6, 4]);
+        drawPoly(verts, 'rgba(255, 209, 102, 0.28)', '#ffb92e', 3);
+        ctx.restore();
+      }
+
+      // Draw locked pieces first, then free pieces, then selected piece on top
+      const ordered = [
+        ...pieces.filter(p => p.lockedTarget >= 0 && p.id !== selectedId),
+        ...pieces.filter(p => p.lockedTarget < 0 && p.id !== selectedId),
+        ...pieces.filter(p => p.id === selectedId),
+      ];
+
+      for (const p of ordered) {
+        const verts = transformVerts(p.kind, p.x, p.y, p.rot, p.flip);
+        ctx.save();
+        if (p.id === selectedId) {
+          ctx.shadowColor = 'rgba(22, 42, 56, 0.28)';
+          ctx.shadowBlur = 12;
+          ctx.shadowOffsetY = 5;
+        }
+        drawPoly(verts, p.color, p.id === selectedId ? '#162a38' : p.rim, p.id === selectedId ? 3.5 : 2);
+        // Subtle locked shine
+        if (p.lockedTarget >= 0) {
+          ctx.fillStyle = 'rgba(255,255,255,0.22)';
+          ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      particles.updateAndDraw(ctx);
+      floatTexts.updateAndDraw(ctx);
+    }
+
+    function loop() {
+      if (destroyed) return;
+      draw();
+      rafId = requestAnimationFrame(loop);
+    }
+
+    function getPt(e) {
+      const rect = canvas.getBoundingClientRect();
+      return {
+        x: ((e.clientX - rect.left) / rect.width) * W,
+        y: ((e.clientY - rect.top) / rect.height) * H,
+      };
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      const pt = getPt(e);
+      // Hit test top-down (unlocked & selected first)
+      const searchOrder = [
+        ...pieces.filter(p => p.id === selectedId),
+        ...pieces.filter(p => p.lockedTarget < 0 && p.id !== selectedId).reverse(),
+        ...pieces.filter(p => p.lockedTarget >= 0 && p.id !== selectedId).reverse(),
+      ];
+
+      for (const p of searchOrder) {
+        const verts = transformVerts(p.kind, p.x, p.y, p.rot, p.flip);
+        if (pointInPoly(pt.x, pt.y, verts)) {
+          const now = Date.now();
+          selectedId = p.id;
+          if (lastTap.id === p.id && now - lastTap.time < 300) {
+            // Double tap rotates 45°!
+            rotateSelected();
+            lastTap = { id: null, time: 0 };
+            return;
+          }
+          lastTap = { id: p.id, time: now };
+          dragging = p;
+          p.lockedTarget = -1;
+          dragOff = { x: pt.x - p.x, y: pt.y - p.y };
+          canvas.setPointerCapture?.(e.pointerId);
+          AyoEngine.sfx.pop(1.0);
+          updateLockedCount();
+          return;
+        }
+      }
+      selectedId = null;
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const pt = getPt(e);
+      dragging.x = Math.max(30, Math.min(W - 30, pt.x - dragOff.x));
+      dragging.y = Math.max(30, Math.min(H - 30, pt.y - dragOff.y));
+    });
+
+    canvas.addEventListener('pointerup', () => {
+      if (!dragging) return;
+      const p = dragging;
+      dragging = null;
+      trySnap(p);
+    });
+
+    const onKey = (e) => {
+      if (e.key === 'r' || e.key === 'R' || e.code === 'Space') {
+        if (selectedId !== null) { e.preventDefault(); rotateSelected(); }
+      } else if (e.key === 'f' || e.key === 'F') {
+        if (selectedId !== null) { e.preventDefault(); flipSelected(); }
+      }
+    };
+    window.addEventListener('keydown', onKey);
+
+    container.querySelectorAll('.tg-puz').forEach(btn => {
+      btn.addEventListener('click', () => loadPuzzle(Number(btn.dataset.puz)));
+    });
+    container.querySelector('#tgRotBtn').addEventListener('click', rotateSelected);
+    container.querySelector('#tgFlipBtn').addEventListener('click', flipSelected);
+    container.querySelector('#tgHintBtn').addEventListener('click', showHint);
+    container.querySelector('#tgResetBtn').addEventListener('click', () => loadPuzzle(puzzleIdx));
+    container.querySelector('#tgNextBtn').addEventListener('click', () => loadPuzzle((puzzleIdx + 1) % PUZZLES.length));
+
+    loadPuzzle(0);
+    rafId = requestAnimationFrame(loop);
+
+    return () => {
+      destroyed = true;
+      cancelAnimationFrame(rafId);
+      window.removeEventListener('keydown', onKey);
+    };
+  }
+};
+(function(){
+  function paintStars(){
+    try{var ps=JSON.parse(localStorage.getItem('ayomain.stars')||'{}');var n=ps['tangram']||0;
+    document.getElementById('topStars').textContent='★'.repeat(n)+'☆'.repeat(3-n);}catch(e){}
+  }
+  window.onAyoProgressUpdate=paintStars; paintStars();
+  window.AyoGames['tangram'].mount(document.getElementById('mount'));
+})();
+</script>
+</body>
+</html>

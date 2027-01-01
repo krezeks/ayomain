@@ -1,0 +1,933 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>Congklak Nusantara — Portal Game Semua Umur</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(180deg,#e8f4fb,#fdf3d8);color:#162a38;-webkit-tap-highlight-color:transparent;min-height:100vh}
+button{font-family:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:14px 14px 40px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.back{display:inline-flex;align-items:center;gap:6px;background:#fff;border:2px solid #d5e6f0;color:#162a38;font-weight:800;font-size:13px;padding:8px 14px;border-radius:999px;text-decoration:none;box-shadow:0 2px 6px rgba(22,42,56,.10)}
+.top h1{font-size:20px;margin:0;font-weight:900}
+.top .stars{margin-left:auto;color:#d99109;font-weight:900;letter-spacing:2px}
+.-translate-x-1\/2{transform:translateX(-50%)}
+.absolute{position:absolute}
+.active\:translate-y-0\.5:active{transform:translateY(2px)}
+.backdrop-blur-xs{backdrop-filter:blur(2px)}
+.bg-\[\#0c4440\]{background:#0c4440}
+.bg-\[\#15803d\]{background:#15803d}
+.bg-\[\#162a38\]\/82{background:rgba(22,42,56,0.82)}
+.bg-\[\#162a38\]\/84{background:rgba(22,42,56,0.84)}
+.bg-\[\#162a38\]\/95{background:rgba(22,42,56,0.95)}
+.bg-\[\#7c39b8\]{background:#7c39b8}
+.bg-\[\#d63a2b\]{background:#d63a2b}
+.bg-\[\#dff2fd\]{background:#dff2fd}
+.bg-\[\#e6f7ef\]{background:#e6f7ef}
+.bg-\[\#e8f7f3\]{background:#e8f7f3}
+.bg-\[\#f4e5d2\]{background:#f4e5d2}
+.bg-\[\#fdeceb\]{background:#fdeceb}
+.bg-\[\#fdf6e6\]{background:#fdf6e6}
+.bg-\[\#fdf9ff\]{background:#fdf9ff}
+.bg-\[\#ffb92e\]{background:#ffb92e}
+.bg-\[\#fff3d6\]{background:#fff3d6}
+.bg-\[\#fff5d6\]{background:#fff5d6}
+.bg-\[\#fff6e3\]{background:#fff6e3}
+.bg-white{background:#fff}
+.bg-white\/85{background:rgba(255,255,255,.85)}
+.block{display:block}
+.border{border:1px solid #d5e6f0}
+.border-2{border:2px solid #d5e6f0}
+.border-\[\#9dd1a3\]{border-color:#9dd1a3}
+.border-\[\#b1daf5\]{border-color:#b1daf5}
+.border-\[\#b1e3cc\]{border-color:#b1e3cc}
+.border-\[\#b5e0d4\]{border-color:#b5e0d4}
+.border-\[\#b8d4e3\]{border-color:#b8d4e3}
+.border-\[\#cfe2ee\]{border-color:#cfe2ee}
+.border-\[\#d5c5a3\]{border-color:#d5c5a3}
+.border-\[\#d5e6f0\]{border-color:#d5e6f0}
+.border-\[\#d6c29f\]{border-color:#d6c29f}
+.border-\[\#d8c8eb\]{border-color:#d8c8eb}
+.border-\[\#dec2a0\]{border-color:#dec2a0}
+.border-\[\#ebd094\]{border-color:#ebd094}
+.border-\[\#ebd5a7\]{border-color:#ebd5a7}
+.border-\[\#edd285\]{border-color:#edd285}
+.border-\[\#f2b8b3\]{border-color:#f2b8b3}
+.bottom-3{bottom:12px}
+.cursor-crosshair{cursor:crosshair}
+.cursor-grab{cursor:grab}
+.cursor-pointer{cursor:pointer}
+.flex{display:flex}
+.flex-col{flex-direction:column}
+.flex-wrap{flex-wrap:wrap}
+.font-black{font-weight:900}
+.font-bold{font-weight:700}
+.font-extrabold{font-weight:800}
+.gap-0\.5{gap:2px}
+.gap-1{gap:4px}
+.gap-1\.5{gap:6px}
+.gap-2{gap:8px}
+.gap-2\.5{gap:10px}
+.gap-3{gap:12px}
+.gap-x-1\.5{column-gap:6px}
+.gap-y-1{row-gap:4px}
+.grid{display:grid}
+.grid-cols-2{grid-template-columns:repeat(2,1fr)}
+.grid-cols-3{grid-template-columns:repeat(3,1fr)}
+.h-10{height:40px}
+.h-2\.5{height:10px}
+.hidden{display:none !important}
+.hover\:brightness-105:hover{filter:brightness(1.05)}
+.hover\:brightness-110:hover{filter:brightness(1.1)}
+.hover\:opacity-100:hover{opacity:1}
+.inline-block{display:inline-block}
+.inset-0{top:0;right:0;bottom:0;left:0}
+.items-center{align-items:center}
+.justify-between{justify-content:space-between}
+.justify-center{justify-content:center}
+.leading-snug{line-height:1.35}
+.leading-tight{line-height:1.2}
+.left-1\/2{left:50%}
+.max-w-\[400px\]{max-width:400px}
+.max-w-\[420px\]{max-width:420px}
+.max-w-\[640px\]{max-width:640px}
+.max-w-\[680px\]{max-width:680px}
+.max-w-xl{max-width:576px}
+.min-w-0{min-width:0}
+.ml-2{margin-left:8px}
+.mt-2{margin-top:8px}
+.opacity-70{opacity:.7}
+.p-1{padding:4px}
+.p-2{padding:8px}
+.p-6{padding:24px}
+.px-1{padding-left:4px;padding-right:4px}
+.px-1\.5{padding-left:6px;padding-right:6px}
+.px-2{padding-left:8px;padding-right:8px}
+.px-2\.5{padding-left:10px;padding-right:10px}
+.px-3{padding-left:12px;padding-right:12px}
+.px-3\.5{padding-left:14px;padding-right:14px}
+.px-4{padding-left:16px;padding-right:16px}
+.px-6{padding-left:24px;padding-right:24px}
+.py-0\.5{padding-top:2px;padding-bottom:2px}
+.py-1{padding-top:4px;padding-bottom:4px}
+.py-1\.5{padding-top:6px;padding-bottom:6px}
+.py-2{padding-top:8px;padding-bottom:8px}
+.py-2\.5{padding-top:10px;padding-bottom:10px}
+.relative{position:relative}
+.ring-2{box-shadow:0 0 0 2px #ffb92e}
+.rounded{border-radius:6px}
+.rounded-2xl{border-radius:18px}
+.rounded-\[24px\]{border-radius:24px}
+.rounded-\[28px\]{border-radius:28px}
+.rounded-full{border-radius:999px}
+.rounded-xl{border-radius:14px}
+.shadow{box-shadow:0 4px 12px rgba(22,42,56,.14)}
+.shadow-lg{box-shadow:0 10px 24px rgba(22,42,56,.18)}
+.shadow-md{box-shadow:0 6px 16px rgba(22,42,56,.16)}
+.shadow-sm{box-shadow:0 2px 6px rgba(22,42,56,.12)}
+.shadow-xl{box-shadow:0 16px 36px rgba(22,42,56,.22)}
+.shrink-0{flex-shrink:0}
+.text-2xl{font-size:24px}
+.text-5xl{font-size:48px}
+.text-\[\#0b4d32\]{color:#0b4d32}
+.text-\[\#0c2d42\]{color:#0c2d42}
+.text-\[\#0c4440\]{color:#0c4440}
+.text-\[\#162a38\]{color:#162a38}
+.text-\[\#3a2505\]{color:#3a2505}
+.text-\[\#4b6578\]{color:#4b6578}
+.text-\[\#593a00\]{color:#593a00}
+.text-\[\#5c3d00\]{color:#5c3d00}
+.text-\[\#8c1d13\]{color:#8c1d13}
+.text-\[\#a86b00\]{color:#a86b00}
+.text-\[\#cfe6f0\]{color:#cfe6f0}
+.text-\[\#d63a2b\]{color:#d63a2b}
+.text-\[\#ffb92e\]{color:#ffb92e}
+.text-\[10px\]{font-size:10px}
+.text-\[11px\]{font-size:11px}
+.text-base{font-size:16px}
+.text-center{text-align:center}
+.text-left{text-align:left}
+.text-lg{font-size:18px}
+.text-sm{font-size:14px}
+.text-white{color:#fff}
+.text-xl{font-size:20px}
+.text-xs{font-size:12px}
+.touch-none{touch-action:none}
+.tracking-widest{letter-spacing:.12em}
+.transition-all{transition:all .15s ease}
+.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.w-11{width:44px}
+.w-2\.5{width:10px}
+.w-full{width:100%}
+.whitespace-nowrap{white-space:nowrap}
+@media(min-width:640px){.sm\:text-sm{font-size:14px}.sm\:grid-cols-4{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="../../">← Semua Game</a><h1>🐚 Congklak Nusantara</h1><span class="stars" id="topStars">☆☆☆</span></div>
+  <div id="mount"></div>
+</div>
+<script>
+// Shared lightweight engine utilities for ayomain. 6-Game Pack
+// Zero external dependencies: Web Audio SFX, Local Storage, Particles, Canvas DPR helpers
+
+window.AyoEngine = (function () {
+  const STORE_KEY = 'ayomain_6games_pack_v1'; // rekor lokal; bintang disatukan ke store portal di bawah
+  let soundOn = true;
+  let audioCtx = null;
+
+  function loadStore() {
+    try {
+      return JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function saveStore(data) {
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify(data));
+    } catch (_) {}
+  }
+
+  function getBest(gameId) {
+    const s = loadStore();
+    return (s.best && s.best[gameId]) || 0;
+  }
+
+  function setBest(gameId, score, stars) {
+    const s = loadStore();
+    s.best = s.best || {};
+    s.stars = s.stars || {};
+    const prev = s.best[gameId] || 0;
+    const isNew = score > prev;
+    if (isNew) s.best[gameId] = score;
+    if (typeof stars === 'number') {
+      s.stars[gameId] = Math.max(s.stars[gameId] || 0, Math.min(3, stars));
+    }
+    saveStore(s);
+    // Satukan bintang dengan sistem portal (ayomain.stars) agar satu sistem.
+    if (typeof stars === 'number') {
+      try {
+        const ps = JSON.parse(localStorage.getItem('ayomain.stars') || '{}');
+        ps[gameId] = Math.max(ps[gameId] || 0, Math.min(3, stars));
+        localStorage.setItem('ayomain.stars', JSON.stringify(ps));
+      } catch (_) {}
+    }
+    if (typeof window.onAyoProgressUpdate === 'function') {
+      window.onAyoProgressUpdate();
+    }
+    return { isNew, best: s.best[gameId], stars: s.stars[gameId] || 0 };
+  }
+
+  function getStars(gameId) {
+    const s = loadStore();
+    return (s.stars && s.stars[gameId]) || 0;
+  }
+
+  function setSound(v) {
+    soundOn = !!v;
+  }
+
+  function isSoundOn() {
+    return soundOn;
+  }
+
+  function getAudio() {
+    if (!soundOn) return null;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function tone(freq, dur = 0.09, type = 'sine', vol = 0.09, slideTo = null) {
+    const ctx = getAudio();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, now + dur);
+    gain.gain.setValueAtTime(vol, now);
+    gain.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + dur + 0.01);
+  }
+
+  const sfx = {
+    pop(pitch = 1) {
+      tone(340 * pitch, 0.09, 'sine', 0.11, 620 * pitch);
+    },
+    merge(tier = 0) {
+      const scale = [261.6, 293.7, 329.6, 392.0, 440.0, 523.3, 587.3, 659.3, 784.0, 880.0];
+      const f = scale[tier % scale.length];
+      tone(f, 0.14, 'triangle', 0.12, f * 1.25);
+      setTimeout(() => tone(f * 1.5, 0.12, 'sine', 0.08), 55);
+    },
+    wood(pitch = 1) {
+      tone(420 * pitch, 0.055, 'triangle', 0.13, 180 * pitch);
+    },
+    hop() {
+      tone(300, 0.08, 'sine', 0.09, 540);
+    },
+    coin() {
+      tone(880, 0.07, 'sine', 0.09);
+      setTimeout(() => tone(1318, 0.11, 'sine', 0.09), 55);
+    },
+    shoot() {
+      tone(620, 0.06, 'square', 0.05, 220);
+    },
+    boom() {
+      tone(140, 0.18, 'sawtooth', 0.1, 45);
+    },
+    perfect(streak = 1) {
+      const notes = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.5];
+      const f = notes[Math.min(notes.length - 1, Math.max(0, streak - 1))];
+      tone(f, 0.18, 'triangle', 0.12);
+      setTimeout(() => tone(f * 1.25, 0.16, 'sine', 0.08), 65);
+    },
+    snap() {
+      tone(580, 0.08, 'triangle', 0.11, 860);
+    },
+    win() {
+      [523, 659, 784, 1046].forEach((n, i) => {
+        setTimeout(() => tone(n, 0.18, 'triangle', 0.11), i * 85);
+      });
+    },
+    lose() {
+      [340, 290, 220].forEach((n, i) => {
+        setTimeout(() => tone(n, 0.16, 'sawtooth', 0.07), i * 110);
+      });
+    }
+  };
+
+  function setupCanvas(canvas, logicalW, logicalH) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(logicalW * dpr);
+    canvas.height = Math.round(logicalH * dpr);
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return ctx;
+  }
+
+  function createParticles() {
+    const list = [];
+    return {
+      burst(x, y, color, count = 12, speed = 3.5) {
+        for (let i = 0; i < count; i++) {
+          const a = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+          const sp = speed * (0.5 + Math.random() * 0.9);
+          list.push({
+            x, y,
+            vx: Math.cos(a) * sp,
+            vy: Math.sin(a) * sp - 1.2,
+            r: 3 + Math.random() * 4,
+            color: Array.isArray(color) ? color[i % color.length] : color,
+            life: 1,
+            decay: 0.025 + Math.random() * 0.02
+          });
+        }
+      },
+      updateAndDraw(ctx) {
+        for (let i = list.length - 1; i >= 0; i--) {
+          const p = list[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.12;
+          p.life -= p.decay;
+          if (p.life <= 0) { list.splice(i, 1); continue; }
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r * p.life, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      },
+      clear() { list.length = 0; }
+    };
+  }
+
+  function createFloatTexts() {
+    const items = [];
+    return {
+      add(x, y, text, color = '#ffffff') {
+        items.push({ x, y, text, color, life: 1 });
+      },
+      updateAndDraw(ctx) {
+        for (let i = items.length - 1; i >= 0; i--) {
+          const t = items[i];
+          t.y -= 1.0;
+          t.life -= 0.022;
+          if (t.life <= 0) { items.splice(i, 1); continue; }
+          ctx.save();
+          ctx.globalAlpha = Math.min(1, t.life * 1.4);
+          ctx.font = '900 15px ui-rounded, system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.lineWidth = 3.5;
+          ctx.strokeStyle = 'rgba(15, 28, 38, 0.75)';
+          ctx.strokeText(t.text, t.x, t.y);
+          ctx.fillStyle = t.color;
+          ctx.fillText(t.text, t.x, t.y);
+          ctx.restore();
+        }
+      },
+      clear() { items.length = 0; }
+    };
+  }
+
+  return {
+    getBest,
+    setBest,
+    getStars,
+    setSound,
+    isSoundOn,
+    sfx,
+    setupCanvas,
+    createParticles,
+    createFloatTexts,
+  };
+})();
+
+
+window.AyoGames = window.AyoGames || {};
+window.AyoGames['congklak'] = {
+  id: 'congklak',
+  title: 'Congklak Nusantara',
+  emoji: '🐚',
+  age: '6+',
+  category: 'Strategi Tradisional',
+  accent: '#8c4b1e',
+  bg: '#fae8d4',
+  desc: 'Permainan papan tradisional klasik! Lawan Kiko AI atau main berdua di 1 layar.',
+
+  mount(container) {
+    const W = 680;
+    const H = 310;
+
+    container.innerHTML = `
+      <div class="flex flex-col items-center gap-3 w-full">
+        <!-- Controls Bar -->
+        <div class="w-full max-w-[680px] flex flex-wrap items-center justify-between gap-2 px-1">
+          <div class="flex items-center gap-1.5 bg-[#f4e5d2] p-1 rounded-full border border-[#dec2a0] text-xs font-extrabold">
+            <button data-mode="ai-easy" class="ck-mode px-3 py-1 rounded-full cursor-pointer">🦊 Kiko Santai</button>
+            <button data-mode="ai-smart" class="ck-mode px-3 py-1 rounded-full bg-[#0c4440] text-white cursor-pointer">🧠 Kiko Pintar</button>
+            <button data-mode="2p" class="ck-mode px-3 py-1 rounded-full cursor-pointer">👥 2 Pemain</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="ckSpeed" class="px-3 py-1.5 rounded-full bg-white border-2 border-[#d5e6f0] text-xs font-extrabold text-[#162a38] cursor-pointer">Kecepatan: 1×</button>
+            <button id="ckRestart" class="px-3 py-1.5 rounded-full bg-[#d63a2b] text-white text-xs font-black cursor-pointer hover:brightness-110">↻ Ulang</button>
+          </div>
+        </div>
+
+        <!-- Turn & Action Banner -->
+        <div id="ckBanner" class="w-full max-w-[680px] px-4 py-2.5 rounded-2xl bg-[#0c4440] text-white flex items-center justify-between text-xs sm:text-sm font-extrabold shadow-sm">
+          <span id="ckStatus">Giliranmu! Pilih salah satu lubang di baris bawah.</span>
+          <span id="ckScoreLine" class="text-[#ffb92e] shrink-0 ml-2">Kamu 0 — 0 Kiko</span>
+        </div>
+
+        <!-- Wood Board Canvas -->
+        <div class="relative w-full max-w-[680px]">
+          <canvas id="ckCanvas" style="width:100%; height:auto; aspect-ratio:680/310;" class="rounded-[28px] shadow-xl touch-none cursor-pointer block"></canvas>
+          <div id="ckOverlay" class="hidden absolute inset-0 rounded-[28px] bg-[#162a38]/84 backdrop-blur-xs flex flex-col items-center justify-center p-6 text-center text-white gap-2.5">
+            <div id="ckWinEmoji" class="text-5xl">🏆</div>
+            <h3 id="ckWinTitle" class="text-2xl font-black">Kamu Menang!</h3>
+            <p id="ckWinSub" class="text-sm text-[#cfe6f0]">Skor akhir 54 — 44</p>
+            <div id="ckWinStars" class="text-2xl tracking-widest text-[#ffb92e]">★★★</div>
+            <button id="ckPlayAgain" class="mt-2 px-6 py-2.5 rounded-full bg-[#ffb92e] text-[#162a38] font-black text-sm cursor-pointer">▶ Main Lagi</button>
+          </div>
+        </div>
+
+        <p class="text-xs text-[#4b6578] text-center max-w-xl">
+          <strong>Aturan Asli:</strong> Biji terakhir jatuh di <em>Lumbung sendiri</em> = <strong>Main Lagi!</strong> · Jatuh di <em>lubang isi</em> = jalan terus · Jatuh di <em>lubang kosong sendiri</em> = <strong>Tembak!</strong> (ambil biji di seberang).
+        </p>
+      </div>
+    `;
+
+    const canvas = container.querySelector('#ckCanvas');
+    const ctx = AyoEngine.setupCanvas(canvas, W, H);
+    const particles = AyoEngine.createParticles();
+    const floatTexts = AyoEngine.createFloatTexts();
+
+    // Board indexing:
+    // 0..6: P1 bottom row (left to right)
+    // 7: P1 Lumbung (right)
+    // 8..14: P2 / Kiko top row (right to left)
+    // 15: P2 / Kiko Lumbung (left)
+    let pits = [];
+    let turn = 0; // 0 = P1 (bottom), 1 = P2/Kiko (top)
+    let mode = 'ai-smart';
+    let speedMult = 1;
+    let animating = false;
+    let hoverPit = -1;
+    let handSeeds = 0;
+    let activePit = -1;
+    let gameOver = false;
+    let destroyed = false;
+    let rafId = null;
+    let timers = [];
+
+    function schedule(fn, ms) {
+      const id = setTimeout(() => {
+        if (!destroyed) fn();
+      }, ms);
+      timers.push(id);
+      return id;
+    }
+
+    function clearTimers() {
+      timers.forEach(clearTimeout);
+      timers = [];
+    }
+
+    function pitPos(idx) {
+      const startX = 148;
+      const gap = 64;
+      if (idx === 7) return { x: 604, y: H / 2, r: 44, isStore: true };
+      if (idx === 15) return { x: 76, y: H / 2, r: 44, isStore: true };
+      if (idx <= 6) return { x: startX + idx * gap, y: 206, r: 26, isStore: false };
+      return { x: startX + (14 - idx) * gap, y: 104, r: 26, isStore: false };
+    }
+
+    function isOwnPit(player, idx) {
+      return player === 0 ? (idx >= 0 && idx <= 6) : (idx >= 8 && idx <= 14);
+    }
+
+    function ownStore(player) {
+      return player === 0 ? 7 : 15;
+    }
+
+    function oppStore(player) {
+      return player === 0 ? 15 : 7;
+    }
+
+    function oppositePit(idx) {
+      return 14 - idx;
+    }
+
+    function sideCount(player, board = pits) {
+      let sum = 0;
+      const start = player === 0 ? 0 : 8;
+      for (let i = start; i < start + 7; i++) sum += board[i];
+      return sum;
+    }
+
+    function updateBanner(msg) {
+      const oppName = mode === '2p' ? 'Pemain 2' : 'Kiko';
+      if (msg) container.querySelector('#ckStatus').textContent = msg;
+      container.querySelector('#ckScoreLine').textContent = `Kamu ${pits[7]} — ${pits[15]} ${oppName}`;
+    }
+
+    function resetGame() {
+      clearTimers();
+      pits = new Array(16).fill(7);
+      pits[7] = 0;
+      pits[15] = 0;
+      turn = 0;
+      animating = false;
+      handSeeds = 0;
+      activePit = -1;
+      gameOver = false;
+      particles.clear();
+      floatTexts.clear();
+      container.querySelector('#ckOverlay').classList.add('hidden');
+      updateBanner('Giliranmu! Pilih salah satu lubang di baris bawah.');
+    }
+
+    function checkEndOfGame() {
+      const s0 = sideCount(0);
+      const s1 = sideCount(1);
+      if (s0 === 0 && s1 === 0) {
+        finishGame();
+        return true;
+      }
+      if (turn === 0 && s0 === 0) {
+        // P1 has no seeds; sweep P2's remaining into P2's store
+        for (let i = 8; i <= 14; i++) { pits[15] += pits[i]; pits[i] = 0; }
+        finishGame();
+        return true;
+      }
+      if (turn === 1 && s1 === 0) {
+        for (let i = 0; i <= 6; i++) { pits[7] += pits[i]; pits[i] = 0; }
+        finishGame();
+        return true;
+      }
+      return false;
+    }
+
+    function finishGame() {
+      gameOver = true;
+      animating = false;
+      const p1 = pits[7];
+      const p2 = pits[15];
+      const oppName = mode === '2p' ? 'Pemain 2' : 'Kiko';
+      const title = p1 > p2 ? (mode === '2p' ? 'Pemain 1 Menang!' : 'Kamu Menang! 🎉') : p1 < p2 ? `${oppName} Menang!` : 'Seri Hebat!';
+      const stars = p1 > p2 ? (p1 >= 60 ? 3 : 2) : (p1 === p2 ? 1 : 0);
+      if (mode !== '2p') {
+        AyoEngine.setBest('congklak', p1, stars);
+      }
+      if (p1 >= p2) AyoEngine.sfx.win(); else AyoEngine.sfx.lose();
+      container.querySelector('#ckWinEmoji').textContent = p1 > p2 ? '🏆' : p1 === p2 ? '🤝' : '🦊';
+      container.querySelector('#ckWinTitle').textContent = title;
+      container.querySelector('#ckWinSub').textContent = `Lumbung: Kamu ${p1} — ${p2} ${oppName}`;
+      container.querySelector('#ckWinStars').textContent = '★'.repeat(stars) + '☆'.repeat(3 - stars);
+      container.querySelector('#ckOverlay').classList.remove('hidden');
+      updateBanner(title);
+    }
+
+    function executeMove(startIdx) {
+      if (animating || gameOver) return;
+      if (!isOwnPit(turn, startIdx) || pits[startIdx] === 0) return;
+
+      animating = true;
+      let seeds = pits[startIdx];
+      pits[startIdx] = 0;
+      handSeeds = seeds;
+      let cur = startIdx;
+      const skip = oppStore(turn);
+      const myStore = ownStore(turn);
+      const oppName = mode === '2p' ? 'Pemain 2' : 'Kiko';
+      const stepMs = speedMult === 2 ? 55 : 95; // dipercepat dari 145 agar partai ±2-3 menit
+
+      updateBanner(`${turn === 0 ? 'Kamu' : oppName} menyebar ${seeds} biji...`);
+
+      function step() {
+        cur = (cur + 1) % 16;
+        if (cur === skip) cur = (cur + 1) % 16;
+        pits[cur]++;
+        seeds--;
+        handSeeds = seeds;
+        activePit = cur;
+        AyoEngine.sfx.wood(0.85 + (cur % 7) * 0.06);
+        updateBanner();
+
+        if (seeds > 0) {
+          schedule(step, stepMs);
+          return;
+        }
+
+        // Last seed landed at `cur`
+        if (cur === myStore) {
+          // Extra turn!
+          const pos = pitPos(cur);
+          particles.burst(pos.x, pos.y, ['#ffb92e', '#ffffff', '#18a999'], 14, 3.5);
+          floatTexts.add(pos.x, pos.y - 24, 'MAIN LAGI! ⭐', '#ffe566');
+          AyoEngine.sfx.perfect(3);
+          activePit = -1;
+          animating = false;
+          if (!checkEndOfGame()) {
+            updateBanner(turn === 0 ? 'Masuk Lumbung! Giliranmu lagi!' : `${oppName} masuk lumbung — main lagi!`);
+            if (turn === 1 && mode !== '2p') schedule(runAI, 350);
+          }
+          return;
+        }
+
+        if (pits[cur] > 1) {
+          // Authentic Indonesian Congklak: pick up all & continue sowing!
+          seeds = pits[cur];
+          pits[cur] = 0;
+          handSeeds = seeds;
+          const pos = pitPos(cur);
+          floatTexts.add(pos.x, pos.y - 18, `Lanjut (${seeds})`, '#ffffff');
+          schedule(step, stepMs * 1.4);
+          return;
+        }
+
+        // Landed in empty pit (pits[cur] === 1)
+        if (isOwnPit(turn, cur)) {
+          const opp = oppositePit(cur);
+          if (pits[opp] > 0) {
+            // TEMBAK! Capture!
+            const captured = pits[opp] + pits[cur];
+            pits[opp] = 0;
+            pits[cur] = 0;
+            pits[myStore] += captured;
+            const pos = pitPos(cur);
+            const storePos = pitPos(myStore);
+            particles.burst(pos.x, pos.y, ['#ff595e', '#ffb92e', '#ffffff'], 18, 4.2);
+            floatTexts.add(storePos.x, storePos.y - 24, `TEMBAK +${captured}! 🎯`, '#ff9b54');
+            AyoEngine.sfx.coin();
+            updateBanner(`${turn === 0 ? 'Kamu' : oppName} TEMBAK +${captured} biji!`);
+          }
+        }
+
+        // Switch turn
+        activePit = -1;
+        animating = false;
+        turn = 1 - turn;
+        if (!checkEndOfGame()) {
+          schedule(() => {
+            if (turn === 0) {
+              updateBanner('Giliranmu! Pilih lubang di baris bawah.');
+            } else if (mode === '2p') {
+              updateBanner('Giliran Pemain 2! Pilih lubang di baris atas.');
+            } else {
+              updateBanner('Kiko sedang berpikir...');
+              schedule(runAI, 420);
+            }
+          }, 260);
+        }
+      }
+
+      schedule(step, stepMs);
+    }
+
+    // Fast non-animated simulation for Kiko Pintar AI
+    function simulateAIMove(boardIn, startIdx) {
+      const b = [...boardIn];
+      let seeds = b[startIdx];
+      b[startIdx] = 0;
+      let cur = startIdx;
+      let safety = 0;
+      while (safety++ < 300) {
+        while (seeds > 0) {
+          cur = (cur + 1) % 16;
+          if (cur === 7) cur = 8;
+          b[cur]++;
+          seeds--;
+        }
+        if (cur === 15) return { gain: b[15] - boardIn[15], extraTurn: true };
+        if (b[cur] > 1) {
+          seeds = b[cur];
+          b[cur] = 0;
+        } else {
+          if (cur >= 8 && cur <= 14) {
+            const opp = 14 - cur;
+            if (b[opp] > 0) {
+              b[15] += b[opp] + b[cur];
+              b[opp] = 0; b[cur] = 0;
+            }
+          }
+          return { gain: b[15] - boardIn[15], extraTurn: false };
+        }
+      }
+      return { gain: b[15] - boardIn[15], extraTurn: false };
+    }
+
+    function runAI() {
+      if (gameOver || animating || turn !== 1) return;
+      const valid = [];
+      for (let i = 8; i <= 14; i++) if (pits[i] > 0) valid.push(i);
+      if (!valid.length) { checkEndOfGame(); return; }
+
+      let chosen = valid[Math.floor(Math.random() * valid.length)];
+      if (mode === 'ai-smart') {
+        let bestScore = -999;
+        for (const idx of valid) {
+          const sim = simulateAIMove(pits, idx);
+          const sc = sim.gain * 2 + (sim.extraTurn ? 9 : 0) + Math.random() * 0.5;
+          if (sc > bestScore) { bestScore = sc; chosen = idx; }
+        }
+      }
+      executeMove(chosen);
+    }
+
+    // Draw carved mahogany Congklak board
+    function drawBoard() {
+      ctx.clearRect(0, 0, W, H);
+
+      // Subtle warm mat background
+      ctx.fillStyle = '#f8efe2';
+      ctx.fillRect(0, 0, W, H);
+
+      // Wooden board silhouette
+      const woodGrad = ctx.createLinearGradient(0, 18, 0, H - 18);
+      woodGrad.addColorStop(0, '#9c5b2b');
+      woodGrad.addColorStop(0.5, '#7c431b');
+      woodGrad.addColorStop(1, '#5c2f10');
+      ctx.save();
+      ctx.shadowColor = 'rgba(40, 18, 5, 0.28)';
+      ctx.shadowBlur = 18;
+      ctx.shadowOffsetY = 8;
+      ctx.fillStyle = woodGrad;
+      ctx.beginPath();
+      ctx.roundRect(18, 22, W - 36, H - 44, 110);
+      ctx.fill();
+      ctx.restore();
+
+      // Inner ornamental golden trim
+      ctx.strokeStyle = 'rgba(255, 209, 102, 0.35)';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.roundRect(28, 32, W - 56, H - 64, 100);
+      ctx.stroke();
+
+      // Labels for sides
+      ctx.font = '800 11px ui-rounded, system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = turn === 1 ? '#ffd25a' : 'rgba(255,240,220,0.65)';
+      ctx.fillText(mode === '2p' ? '▲ PEMAIN 2 (ATAS)' : '▲ KIKO AI (ATAS)', W / 2, 43);
+      ctx.fillStyle = turn === 0 ? '#ffd25a' : 'rgba(255,240,220,0.65)';
+      ctx.fillText('▼ KAMU (BAWAH)', W / 2, H - 35);
+
+      // Draw all 16 pits
+      for (let i = 0; i < 16; i++) {
+        const p = pitPos(i);
+        const canClick = !animating && !gameOver && pits[i] > 0 && (
+          (turn === 0 && isOwnPit(0, i)) ||
+          (turn === 1 && mode === '2p' && isOwnPit(1, i))
+        );
+        const isHover = canClick && hoverPit === i;
+        const isActive = activePit === i;
+
+        // Pit recess
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        const recess = ctx.createRadialGradient(p.x - 4, p.y - 4, 4, p.x, p.y, p.r);
+        recess.addColorStop(0, '#3a1c08');
+        recess.addColorStop(1, '#52290e');
+        ctx.fillStyle = recess;
+        ctx.fill();
+
+        // Highlight ring
+        if (isActive) {
+          ctx.lineWidth = 4;
+          ctx.strokeStyle = '#ffb92e';
+          ctx.stroke();
+        } else if (isHover) {
+          ctx.lineWidth = 3.5;
+          ctx.strokeStyle = '#73f2d0';
+          ctx.stroke();
+        } else if (canClick) {
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = 'rgba(255, 224, 150, 0.48)';
+          ctx.stroke();
+        } else {
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = 'rgba(255, 220, 180, 0.15)';
+          ctx.stroke();
+        }
+
+        // Draw shells inside pit (deterministic cluster)
+        const count = pits[i];
+        const drawCount = Math.min(count, p.isStore ? 24 : 12);
+        for (let s = 0; s < drawCount; s++) {
+          const ang = s * 2.39996;
+          const dist = Math.sqrt(s + 0.5) * (p.isStore ? 5.6 : 4.8);
+          const sx = p.x + Math.cos(ang) * Math.min(dist, p.r - 10);
+          const sy = p.y + Math.sin(ang) * Math.min(dist, p.r - 10);
+          ctx.fillStyle = s % 2 === 0 ? '#fff5df' : '#f2d4a7';
+          ctx.beginPath();
+          ctx.ellipse(sx, sy, 5.2, 3.6, ang, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#b08654';
+          ctx.lineWidth = 0.8;
+          ctx.stroke();
+        }
+
+        // Numeric seed count badge
+        ctx.fillStyle = count > 0 ? '#162a38' : 'rgba(22, 42, 56, 0.55)';
+        const by = p.isStore ? p.y + p.r + 14 : (i <= 6 ? p.y + p.r + 13 : p.y - p.r - 13);
+        ctx.beginPath();
+        ctx.roundRect(p.x - 14, by - 9, 28, 18, 9);
+        ctx.fillStyle = isActive ? '#ffb92e' : '#fff8eb';
+        ctx.fill();
+        ctx.fillStyle = '#162a38';
+        ctx.font = '900 11px ui-rounded, system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(String(count), p.x, by);
+        ctx.restore();
+      }
+
+      // Hand seeds indicator while sowing
+      if (animating && handSeeds > 0 && activePit >= 0) {
+        const p = pitPos(activePit);
+        ctx.save();
+        ctx.fillStyle = '#ffb92e';
+        ctx.beginPath();
+        ctx.roundRect(p.x - 24, p.y - 11, 48, 22, 11);
+        ctx.fill();
+        ctx.fillStyle = '#162a38';
+        ctx.font = '900 11px ui-rounded, system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(`✋ ${handSeeds}`, p.x, p.y);
+        ctx.restore();
+      }
+
+      particles.updateAndDraw(ctx);
+      floatTexts.updateAndDraw(ctx);
+    }
+
+    function loop() {
+      if (destroyed) return;
+      drawBoard();
+      rafId = requestAnimationFrame(loop);
+    }
+
+    function hitPit(e) {
+      const rect = canvas.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * W;
+      const y = ((e.clientY - rect.top) / rect.height) * H;
+      for (let i = 0; i < 16; i++) {
+        const p = pitPos(i);
+        if (p.isStore) continue;
+        if (Math.hypot(x - p.x, y - p.y) <= p.r + 6) return i;
+      }
+      return -1;
+    }
+
+    canvas.addEventListener('pointermove', (e) => {
+      hoverPit = hitPit(e);
+    });
+    canvas.addEventListener('pointerdown', (e) => {
+      const idx = hitPit(e);
+      if (idx >= 0) executeMove(idx);
+    });
+
+    container.querySelectorAll('.ck-mode').forEach(btn => {
+      btn.addEventListener('click', () => {
+        mode = btn.dataset.mode;
+        container.querySelectorAll('.ck-mode').forEach(b => {
+          const active = b.dataset.mode === mode;
+          b.className = `ck-mode px-3 py-1 rounded-full cursor-pointer ${active ? 'bg-[#0c4440] text-white' : 'text-[#3a2505]'}`;
+        });
+        resetGame();
+      });
+    });
+
+    container.querySelector('#ckSpeed').addEventListener('click', (e) => {
+      speedMult = speedMult === 1 ? 2 : 1;
+      e.target.textContent = `Kecepatan: ${speedMult}×`;
+    });
+
+    container.querySelector('#ckRestart').addEventListener('click', resetGame);
+    container.querySelector('#ckPlayAgain').addEventListener('click', resetGame);
+
+    resetGame();
+    rafId = requestAnimationFrame(loop);
+
+    return () => {
+      destroyed = true;
+      clearTimers();
+      cancelAnimationFrame(rafId);
+    };
+  }
+};
+(function(){
+  function paintStars(){
+    try{var ps=JSON.parse(localStorage.getItem('ayomain.stars')||'{}');var n=ps['congklak']||0;
+    document.getElementById('topStars').textContent='★'.repeat(n)+'☆'.repeat(3-n);}catch(e){}
+  }
+  window.onAyoProgressUpdate=paintStars; paintStars();
+  window.AyoGames['congklak'].mount(document.getElementById('mount'));
+})();
+</script>
+</body>
+</html>
